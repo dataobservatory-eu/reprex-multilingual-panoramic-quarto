@@ -1,63 +1,61 @@
 project:
   type: website
   output-dir: _site
-
   render:
-    - "*.qmd"
-    - "sections/**/*.qmd"
-    - "legal/*.qmd"
-    - "posts/**/*.qmd"
-    - "resources/**/*.qmd"
-    - "presentations/*.qmd"
-    - "!layouts/**"
-
-  resources:
-    - "images/**"
-
+  - index.qmd
+  - hu/index.qmd
+  - hu/sections/**/*.qmd
+  - hu/legal/*.qmd
+  - hu/posts/**/*.qmd
+  - hu/resources/**/*.qmd
+  - hu/presentations/*.qmd
+  - en/index.qmd
+  - en/sections/**/*.qmd
+  - en/legal/*.qmd
+  - en/posts/**/*.qmd
+  - en/resources/**/*.qmd
+  - en/presentations/*.qmd
+  - '!layouts/**'
+  resources: images/**
 website:
-  title: "PROJECT NAME"
-  description: "Project description"
-  site-url: "https://example.org"
+  title: PROJECT NAME
+  description: Project description
+  site-url: https://example.org
   favicon: images/brand/favicon.png
-
-  open-graph: true
-  search: true
-
+  open-graph: yes
+  search: yes
   navbar:
     left:
-      - href: index.qmd
-        text: Home
-      - href: sections/welcome.qmd
-        text: Welcome
-      - href: sections/technology.qmd
-        text: Technology
-      - href: sections/partners.qmd
-        text: Partners
-      - href: sections/about.qmd
-        text: About
-
+    - href: index.qmd
+      text: Home
+    - href: sections/welcome.qmd
+      text: Welcome
+    - href: sections/technology.qmd
+      text: Technology
+    - href: sections/partners.qmd
+      text: Partners
+    - href: sections/about.qmd
+      text: About
     right:
-      - icon: github
-        text: GitHub
-        href: https://github.com/ORGANISATION/REPOSITORY
-
+    - icon: github
+      text: GitHub
+      href: https://github.com/ORGANISATION/REPOSITORY
   page-footer:
-    left: "© PROJECT OWNER"
+    left: © PROJECT OWNER
     center:
-      - text: Impressum
-        href: legal/impressum.qmd
-      - text: Privacy
-        href: legal/privacy.qmd
-      - text: Licensing
-        href: legal/licensing.qmd
+    - text: Impressum
+      href: legal/impressum.qmd
+    - text: Privacy
+      href: legal/privacy.qmd
+    - text: Licensing
+      href: legal/licensing.qmd
     right:
-      - icon: github
-        href: https://github.com/ORGANISATION/REPOSITORY
-
+    - icon: github
+      href: https://github.com/ORGANISATION/REPOSITORY
 format:
   html:
     theme: cosmo
     css:
-      - css/brand.css
-      - css/styles.css
-    toc: false
+    - css/brand.css
+    - css/styles.css
+    toc: no
