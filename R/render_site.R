@@ -12,23 +12,56 @@ render_site <- function() {
   build_dir <- here::here("_build")
   site_dir <- here::here("_site")
 
-  config <- yaml::read_yaml(
-    here::here("languages.yml")
+  message("Preparing multilingual website.")
+  message("Project directory: ", root)
+
+  # Validate dependencies.
+  packages <- c("yaml", "quarto", "jsonlite", "xml2")
+
+  available <- vapply(
+    packages,
+    requireNamespace,
+    quietly = TRUE,
+    FUN.VALUE = logical(1)
   )
+
+  if (!all(available)) {
+    stop(
+      "Missing R packages: ",
+      paste(packages[!available], collapse = ", ")
+    )
+  }
+
+  # Read and validate language configuration.
+  config_path <- here::here("languages.yml")
+
+  if (!file.exists(config_path)) {
+    stop("Run configure_languages() first.")
+  }
+
+  config <- yaml::read_yaml(config_path)
 
   languages <- unlist(config$active, use.names = FALSE)
   default <- config$default
+  n_languages <- length(languages)
 
-  if (!length(languages) ||
+  if (!n_languages ||
       anyNA(languages) ||
       any(!grepl("^[a-z]{2}$", languages)) ||
       anyDuplicated(languages)) {
     stop("Invalid active languages in languages.yml.")
   }
 
-  if (!default %in% languages) {
+  if (length(default) != 1L ||
+      !default %in% languages) {
     stop("The default language must be active.")
   }
+
+  if (!all(languages %in% names(config$languages))) {
+    stop("Missing language definitions.")
+  }
+
+  message("Validating language configuration.")
 
   profiles <- file.path(
     root,
@@ -36,42 +69,133 @@ render_site <- function() {
   )
 
   if (!all(file.exists(profiles))) {
-    stop("Run update_quarto() first.")
+    stop(
+      "Missing Quarto profiles: ",
+      paste(basename(profiles[!file.exists(profiles)]),
+            collapse = ", "),
+      ". Run update_quarto() first."
+    )
   }
 
-  # Start with a clean intermediate build directory.
-  unlink(build_dir, recursive = TRUE)
-  dir.create(build_dir)
+  homepages <- file.path(root, languages, "index.qmd")
+
+  if (!all(file.exists(homepages))) {
+    stop(
+      "Missing source homepages: ",
+      paste(homepages[!file.exists(homepages)],
+            collapse = ", ")
+    )
+  }
+
+  message("Active languages: ",
+          paste(languages, collapse = ", "))
+
+  message("Default language: ", default)
+  message("Configuration validated.")
+
+  # Prepare intermediate build directory.
+  message("\nPreparing intermediate build directory.")
+
+  if (dir.exists(build_dir)) {
+    unlink(build_dir, recursive = TRUE)
+  }
+
+  if (dir.exists(build_dir)) {
+    stop("Cannot remove previous build: ", build_dir)
+  }
+
+  if (!dir.create(build_dir, recursive = TRUE)) {
+    stop("Cannot create build directory: ", build_dir)
+  }
 
   # Render each language.
-  for (language in languages) {
+  message(
+    "\nRendering multilingual website (",
+    n_languages, " language versions)."
+  )
 
-    message("Rendering: ", language)
+  for (i in seq_along(languages)) {
+
+    language <- languages[i]
+    dictionary <- config$languages[[language]]
+
+    message(
+      "\nRendering ", i, "/", n_languages,
+      ": ", dictionary$name, " (", language, ")"
+    )
 
     quarto::quarto_render(
       input = root,
       profile = language
     )
 
+    # Validate rendered homepage.
     homepage <- file.path(
       build_dir, language, language, "index.html"
     )
 
-    if (!file.exists(homepage)) {
-      stop("Missing rendered homepage: ", language)
+    message("\nValidating rendered language: ", language)
+    message("Expected homepage: ", homepage)
+
+    # Allow for a short filesystem delay.
+    for (attempt in seq_len(10L)) {
+
+      if (file.exists(homepage)) {
+        break
+      }
+
+      Sys.sleep(0.5)
     }
+
+    if (!file.exists(homepage)) {
+
+      available_homepages <- list.files(
+        build_dir,
+        pattern = "^index\\.html$",
+        recursive = TRUE,
+        full.names = TRUE
+      )
+
+      message(
+        "Available index.html files:\n",
+        paste(available_homepages, collapse = "\n")
+      )
+
+      stop("Missing rendered homepage: ", homepage)
+    }
+
+    message("Homepage validated.")
+
+    message(
+      "Rendering completed: ", i, "/", n_languages,
+      " (", language, ")"
+    )
   }
 
-  # Assemble the publication in a temporary directory.
+  message("\nAll language versions rendered successfully.")
+
+  # Prepare publication directory.
   publication <- file.path(build_dir, "publication")
-  dir.create(publication)
+
+  if (!dir.create(publication)) {
+    stop("Cannot create publication directory.")
+  }
 
   search_entries <- list()
   sitemap_entries <- character()
 
-  for (language in languages) {
+  # Assemble rendered language versions.
+  message("\nAssembling multilingual website.")
 
-    message("Assembling: ", language)
+  for (i in seq_along(languages)) {
+
+    language <- languages[i]
+    dictionary <- config$languages[[language]]
+
+    message(
+      "\nAssembling ", i, "/", n_languages,
+      ": ", dictionary$name, " (", language, ")"
+    )
 
     source_dir <- file.path(build_dir, language)
 
@@ -93,6 +217,11 @@ render_site <- function() {
         )
     ]
 
+    message("Processing ", length(files), " files.")
+
+    copied <- 0L
+    shared <- 0L
+
     for (file in files) {
 
       from <- file.path(source_dir, file)
@@ -111,13 +240,20 @@ render_site <- function() {
           stop("Conflicting shared file: ", file)
         }
 
+        shared <- shared + 1L
+
       } else {
 
         if (!file.copy(from, to)) {
           stop("Cannot copy: ", file)
         }
+
+        copied <- copied + 1L
       }
     }
+
+    message("Files copied: ", copied)
+    message("Identical shared files reused: ", shared)
 
     # Collect search entries.
     search_path <- file.path(source_dir, "search.json")
@@ -130,6 +266,12 @@ render_site <- function() {
       )
 
       search_entries <- c(search_entries, entries)
+
+      message("Search entries collected: ", length(entries))
+
+    } else {
+
+      message("No search index found for: ", language)
     }
 
     # Collect sitemap entries.
@@ -146,10 +288,23 @@ render_site <- function() {
         sitemap_entries,
         xml2::xml_text(urls)
       )
+
+      message("Sitemap URLs collected: ", length(urls))
+
+    } else {
+
+      message("No sitemap found for: ", language)
     }
+
+    message(
+      "Assembly completed: ", i, "/", n_languages,
+      " (", language, ")"
+    )
   }
 
-  # Write the combined search index.
+  # Write combined search index.
+  message("\nGenerating shared website metadata.")
+
   if (length(search_entries)) {
 
     jsonlite::write_json(
@@ -158,9 +313,14 @@ render_site <- function() {
       auto_unbox = TRUE,
       pretty = TRUE
     )
+
+    message(
+      "Combined search index: ",
+      length(search_entries), " entries."
+    )
   }
 
-  # Write the combined sitemap.
+  # Write combined sitemap.
   if (length(sitemap_entries)) {
 
     sitemap <- xml2::xml_new_root(
@@ -178,21 +338,34 @@ render_site <- function() {
       sitemap,
       file.path(publication, "sitemap.xml")
     )
+
+    message(
+      "Combined sitemap: ",
+      length(unique(sitemap_entries)), " unique URLs."
+    )
   }
 
   # Preserve robots.txt from the default language build.
   robots <- file.path(build_dir, default, "robots.txt")
 
   if (file.exists(robots)) {
-    file.copy(robots, publication)
+
+    if (!file.copy(robots, publication)) {
+      stop("Cannot copy robots.txt.")
+    }
+
+    message("robots.txt created.")
   }
 
-  # Create the default language entry point.
+  # Create default language entry point.
   destination <- paste0(default, "/index.html")
   locale <- config$languages[[default]]$locale
 
+  message("\nCreating default language entry point.")
+  message("Default destination: ", destination)
+
   writeLines(
-    c(
+    enc2utf8(c(
       "<!DOCTYPE html>",
       sprintf('<html lang="%s">', locale),
       "<head>",
@@ -214,31 +387,78 @@ render_site <- function() {
       ),
       "</body>",
       "</html>"
-    ),
+    )),
     file.path(publication, "index.html"),
     useBytes = TRUE
   )
 
-  # Validate all language homepages before publication.
-  homepages <- file.path(
-    publication, languages, "index.html"
+  # Validate assembled publication.
+  message("\nValidating assembled website.")
+
+  required <- c(
+    "index.html",
+    paste0(languages, "/index.html")
   )
 
-  if (!all(file.exists(homepages))) {
-    stop("Incomplete publication.")
+  for (file in required) {
+
+    path <- file.path(publication, file)
+
+    if (!file.exists(path)) {
+      stop("Missing publication file: ", path)
+    }
+
+    message("Validated: ", file)
   }
 
-  # Replace the previous publication.
-  unlink(site_dir, recursive = TRUE)
+  message("Publication validation successful.")
+
+  # Replace previous publication, preserving a backup.
+  message("\nPublishing multilingual website.")
+
+  backup <- file.path(build_dir, "previous_site")
+  previous_site <- dir.exists(site_dir)
+
+  if (previous_site) {
+
+    message("Preserving previous publication.")
+
+    if (!file.rename(site_dir, backup)) {
+      stop("Cannot move previous publication.")
+    }
+  }
 
   if (!file.rename(publication, site_dir)) {
+
+    if (previous_site) {
+
+      if (!file.rename(backup, site_dir)) {
+        stop("Publication failed. Backup retained at: ", backup)
+      }
+    }
+
     stop("Cannot move publication to _site.")
   }
 
+  message("Publication created: ", site_dir)
+
   # Remove intermediate builds.
+  message("\nCleaning intermediate build files.")
+
   unlink(build_dir, recursive = TRUE)
 
-  message("Website ready: ", site_dir)
+  if (dir.exists(build_dir)) {
+    warning("Could not completely remove: ", build_dir)
+  } else {
+    message("Intermediate build files removed.")
+  }
+
+  # Report successful completion.
+  message("\nMultilingual website ready.")
+  message("Language versions: ", n_languages)
+  message("Default language: ", default)
+  message("Publication directory: ", site_dir)
+  message("Entry point: ", file.path(site_dir, "index.html"))
 
   invisible(site_dir)
 }
