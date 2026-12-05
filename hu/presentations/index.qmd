@@ -1,0 +1,33 @@
+---
+pagetitle: Technology and resources
+format:
+  revealjs:
+    title-slide: false
+    slide-number: false
+---
+
+## Technology and resources {.resource-slide}
+
+### 1. Concepts and ideas
+
+Introduce the conceptual and methodological foundations.
+
+::: {.resource-links}
+[Presentation](concepts.html){.primary}
+:::
+
+### 2. Methods and tools
+
+Introduce the technologies, software and workflows.
+
+::: {.resource-links}
+[Presentation](methods.html){.primary}
+:::
+
+### 3. Applications and examples
+
+Introduce practical applications, case studies and exercises.
+
+::: {.resource-links}
+[Presentation](applications.html){.primary}
+:::

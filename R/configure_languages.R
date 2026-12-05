@@ -24,14 +24,8 @@ configure_languages <- function(languages = "en",
     stop("Install the yaml package: install.packages('yaml')")
   }
 
-
-  if (!requireNamespace("yaml", quietly = TRUE)) {
-    stop("Install the yaml package: install.packages('yaml')")
-  }
-
   # Available language definitions
   dictionary <- list(
-
     en = list(
       name = "English",
       locale = "en-GB",

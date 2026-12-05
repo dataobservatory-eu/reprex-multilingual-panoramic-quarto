@@ -1,0 +1,5 @@
+---
+title: Updates
+---
+
+Use this folder for news, blog posts, or project updates. This page is not in the default navigation; add it to `_quarto.yml` when you are ready to publish posts.

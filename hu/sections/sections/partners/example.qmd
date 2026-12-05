@@ -1,0 +1,6 @@
+---
+title: Example Partner
+description: Placeholder partner profile — not a real endorsement
+---
+
+This is an illustrative structure for an individual partner description. Replace this file with a verified partner profile, or delete it before launch.
