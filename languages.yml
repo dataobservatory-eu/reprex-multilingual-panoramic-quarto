@@ -1,0 +1,65 @@
+default: hu
+active:
+- hu
+- en
+languages:
+  en:
+    name: English
+    locale: en-GB
+    navigation:
+      home: Home
+      welcome: Welcome
+      technology: Technology
+      partners: Partners
+      about: About
+      posts: News
+      resources: Resources
+      presentations: Presentations
+    footer:
+      impressum: Impressum
+      privacy: Privacy
+      licensing: Licensing
+    interface:
+      explore: Explore our project
+      language: Language
+      github: GitHub
+  hu:
+    name: Magyar
+    locale: hu-HU
+    navigation:
+      home: Főoldal
+      welcome: Üdvözöljük
+      technology: Technológia
+      partners: Partnerek
+      about: Rólunk
+      posts: Hírek
+      resources: Tudástár
+      presentations: Prezentációk
+    footer:
+      impressum: Impresszum
+      privacy: Adatvédelem
+      licensing: Felhasználási feltételek
+    interface:
+      explore: Fedezze fel projektünket
+      language: Nyelv
+      github: GitHub
+  nl:
+    name: Nederlands
+    locale: nl-NL
+    navigation:
+      home: Home
+      welcome: Welkom
+      technology: Technologie
+      partners: Partners
+      about: Over ons
+      posts: Nieuws
+      resources: Bronnen
+      presentations: Presentaties
+    footer:
+      impressum: Colofon
+      privacy: Privacy
+      licensing: Licenties
+    interface:
+      explore: Ontdek ons project
+      language: Taal
+      github: GitHub
