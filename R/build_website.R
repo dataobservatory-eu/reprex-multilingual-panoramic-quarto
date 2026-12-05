@@ -27,7 +27,17 @@ quarto::quarto_render(
   profile = "hu"
 )
 
+html <- readLines(
+  here::here("_build", "hu", "hu", "index.html"),
+  encoding = "UTF-8",
+  warn = FALSE
+)
 
+grep(
+  'href=.*(hu|en)/index',
+  html,
+  value = TRUE
+)
 
 browseURL(
   here::here("_site-hu", "hu", "index.html")

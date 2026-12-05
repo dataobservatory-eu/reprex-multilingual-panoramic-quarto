@@ -93,7 +93,7 @@ update_quarto <- function() {
 
       list(
         text = config$languages[[code]]$name,
-        href = paste0(code, "/index.qmd")
+        href = paste0(code, "/index.html")
       )
     })
 
