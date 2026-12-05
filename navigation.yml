@@ -33,7 +33,6 @@ data:
   navbar: true
   card: true
 
-
 reprex:
   href: https://reprex.nl/
   navbar: true

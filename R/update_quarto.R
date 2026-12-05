@@ -114,6 +114,7 @@ update_quarto <- function() {
 
       href <- navigation[[key]]$href
       label <- dictionary$navigation[[key]]
+      target <- navigation[[key]]$target
 
       if (is.null(label) || !nzchar(label)) {
         stop("Missing navigation label: ", language, "/", key)
@@ -124,10 +125,21 @@ update_quarto <- function() {
         href <- paste(language, href, sep = "/")
       }
 
-      list(
+      item <- list(
         href = href,
         text = label
       )
+
+      # Optional link target.
+      if (!is.null(target)) {
+        item$target <- target
+
+        if (identical(target, "_blank")) {
+          item$rel <- "noopener noreferrer"
+        }
+      }
+
+      item
     })
 
     # Language selector

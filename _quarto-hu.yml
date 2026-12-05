@@ -25,6 +25,8 @@ website:
       text: Adatok
     - href: https://reprex.nl/
       text: Reprex
+      target: _blank
+      rel: noopener noreferrer
     right:
     - icon: globe
       text: Nyelv
