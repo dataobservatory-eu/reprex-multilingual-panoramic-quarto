@@ -15,6 +15,7 @@ languages:
       posts: News
       resources: Resources
       presentations: Presentations
+      data: Data
     footer:
       impressum: Impressum
       privacy: Privacy
@@ -35,6 +36,7 @@ languages:
       posts: Hírek
       resources: Tudástár
       presentations: Prezentációk
+      data: Adatok
     footer:
       impressum: Impresszum
       privacy: Adatvédelem
@@ -55,6 +57,7 @@ languages:
       posts: Nieuws
       resources: Bronnen
       presentations: Presentaties
+      data: Data
     footer:
       impressum: Colofon
       privacy: Privacy
@@ -63,3 +66,4 @@ languages:
       explore: Ontdek ons project
       language: Taal
       github: GitHub
+
