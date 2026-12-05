@@ -108,7 +108,7 @@ render_site <- function() {
     stop("Cannot create build directory: ", build_dir)
   }
 
-  # Render each language.
+  # Render each language -----------
   message(
     "\nRendering multilingual website (",
     n_languages, " language versions)."
@@ -138,10 +138,33 @@ render_site <- function() {
     message("\nValidating rendered language: ", language)
     message("Expected homepage: ", homepage)
 
+    if (!file.exists(homepage)) {
+
+      available_homepages <- list.files(
+        build_dir,
+        pattern = "^index\\.html$",
+        recursive = TRUE,
+        full.names = TRUE
+      )
+
+      message(
+        "Available index.html files:\n",
+        paste(available_homepages, collapse = "\n")
+      )
+
+      stop("Missing rendered homepage: ", homepage)
+    }
+
+    message("Homepage validated.")
+
+    message(
+      "Rendering completed: ", i, "/", n_languages,
+      " (", language, ")"
+    )
+  }
 
   message("\nAll language versions rendered successfully.")
-
-  # Prepare publication directory.
+  # Prepare publication directory --------------------------
   publication <- file.path(build_dir, "publication")
 
   if (!dir.create(publication)) {
@@ -151,7 +174,7 @@ render_site <- function() {
   search_entries <- list()
   sitemap_entries <- character()
 
-  # Assemble rendered language versions.
+  # Assemble rendered language versions --------------------
   message("\nAssembling multilingual website.")
 
   for (i in seq_along(languages)) {
