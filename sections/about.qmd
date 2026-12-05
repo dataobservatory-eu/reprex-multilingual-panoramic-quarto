@@ -1,0 +1,19 @@
+---
+title: About
+title-block: false
+description: Purpose, team, and governance
+image: about.svg
+page-layout: full
+---
+
+## About PROJECT NAME
+
+Describe the initiative's purpose, origins, responsible organisation, and governance. Distinguish current capabilities from future ambitions.
+
+### Mission
+
+Replace this text with a clear statement of the project's mission.
+
+### Who is responsible?
+
+Identify the legal entity responsible for the website and link to [the impressum](../legal/impressum.qmd).

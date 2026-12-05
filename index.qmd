@@ -1,0 +1,53 @@
+---
+page-layout: full
+title-block: false
+format:
+  html:
+    css: css/panoramic.css
+---
+
+::: {.panoramic-hero}
+:::
+
+::: {.panoramic-content}
+
+## Explore our project {.explore-heading}
+
+:::: {.panoramic-navigation}
+
+::: {.panoramic-card}
+[![](sections/welcome.svg){fig-alt=""}](sections/welcome.qmd)
+
+[Home](sections/welcome.qmd)
+:::
+
+::: {.panoramic-card}
+[![](sections/technology.svg){fig-alt=""}](sections/technology.qmd)
+
+[Technology](sections/technology.qmd)
+:::
+
+::: {.panoramic-card}
+[![](sections/partners.svg){fig-alt=""}](sections/partners.qmd)
+
+[Partners](sections/partners.qmd)
+:::
+
+::: {.panoramic-card}
+[![](sections/about.svg){fig-alt=""}](sections/about.qmd)
+
+[About](sections/about.qmd)
+:::
+
+::::
+
+::: {.panoramic-intro}
+
+## Welcome to PROJECT NAME
+
+Introduce your organisation, research project, or
+observatory module here.
+
+:::
+
+:::

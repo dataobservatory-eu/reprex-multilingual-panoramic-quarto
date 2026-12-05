@@ -1,0 +1,26 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "Quarto 2×2 Website Starter",
+  "description": "A reusable Quarto website starter with image-based navigation and integrated Reveal.js presentations.",
+  "version": "0.1.1",
+  "datePublished": "2026-12-04",
+  "codeRepository": "https://github.com/Eviota/quarto_2x2_website",
+  "url": "https://downloads.reprex.nl/quarto_2x2/",
+  "license": "https://spdx.org/licenses/GPL-3.0-only.html",
+  "author": [
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0000-0001-7513-6760",
+      "givenName": "Daniel",
+      "familyName": "Antal"
+    }
+  ],
+  "keywords": [
+    "Quarto",
+    "website template",
+    "Reveal.js",
+    "reproducible publishing"
+  ],
+  "runtimePlatform": "Quarto"
+}

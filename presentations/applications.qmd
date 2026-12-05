@@ -1,0 +1,27 @@
+---
+title: Applications and examples
+subtitle: PROJECT NAME
+author: AUTHOR NAME
+---
+
+## Introduction
+
+Introduce the application domain.
+
+## Case study
+
+Describe a representative use case.
+
+## Demonstration
+
+Replace this slide with an illustration or demonstration.
+
+## Practical exercise
+
+Introduce an exercise or discussion question.
+
+## Further resources
+
+Add relevant documentation and examples.
+
+[Back to resources](index.html)

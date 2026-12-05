@@ -1,0 +1,14 @@
+---
+page-layout: full
+listing:
+  contents:
+    - sections/welcome.qmd
+    - sections/technology.qmd
+    - sections/partners.qmd
+    - sections/about.qmd
+  type: grid
+  grid-columns: 2
+  sort: false
+  fields: [image, title]
+  image-height: 200px
+---

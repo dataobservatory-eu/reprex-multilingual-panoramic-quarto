@@ -1,0 +1,15 @@
+---
+title: Impressum
+---
+
+**Template only — not a completed legal notice. Do not publish without review.**
+
+| Field | Details |
+|---|---|
+| Responsible legal entity | [LEGAL ENTITY NAME] |
+| Registered address | [STREET, CITY, COUNTRY] |
+| Registration number | [REGISTRATION NUMBER] |
+| Contact email | [EMAIL] |
+| Authorised representative | [NAME / ROLE] |
+
+Add any mandatory disclosures required in the relevant jurisdiction.
