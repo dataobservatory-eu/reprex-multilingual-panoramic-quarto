@@ -3,7 +3,7 @@ page-layout: full
 title-block: false
 format:
   html:
-    css: css/panoramic.css
+    css: ../css/panoramic.css
 ---
 
 ::: {.panoramic-hero}

@@ -5,5 +5,5 @@ format:
     slide-number: true
     transition: none
     css:
-      - ../css/brand.css
-      - ../css/presentation.css
+      - ../../css/brand.css
+      - ../../css/presentation.css

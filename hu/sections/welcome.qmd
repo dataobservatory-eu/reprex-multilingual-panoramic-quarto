@@ -16,7 +16,7 @@ page-layout: full
 :::: {.columns}
 
 ::: {.column width="40%"}
-![](../images/brand/logo.svg){width="100%" fig-alt="Replaceable project logo placeholder"}
+![](../../images/brand/logo.svg){width="100%" fig-alt="Replaceable project logo placeholder"}
 :::
 
 ::: {.column width="5%"}
