@@ -1,70 +1,103 @@
 # Changelog
 
-All notable changes to the Quarto 2×2 Website Starter are
-documented in this file.
+All notable changes to Reprex Multilingual Panoramic Quarto
+are documented in this file.
 
-## 0.1.1 — 2026-12-04
+## 0.1.0 — 2026-12-05
 
-### Added
+Initial internal development release.
 
-- Alternative panoramic landing page with a replaceable hero banner.
-- Horizontal navigation cards with responsive mobile layout.
-- Reusable homepage sources in the `layouts/` directory.
-- Dedicated panoramic stylesheet, independent of the default layout.
-- Generic SVG and PNG banner placeholders consistent with the
-  existing visual identity.
-- Simple layout switching without additional dependencies.
-
-### Changed
-
-- Improved spacing between the logo and introductory text.
-- Improved alignment and visual hierarchy on the panoramic homepage.
-- Excluded alternative layout sources from website rendering.
-- Clarified copyright, authorship and internal development status.
-
-### Known limitations
-
-- Legal notices require project-specific verification.
-- Accessibility and cross-browser compatibility require further testing.
-- Layout switching currently requires manual replacement of `index.qmd`.
-
-## 0.1.0 — 2026-12-02
+This template builds on the author's earlier Quarto 2×2
+Website Starter and introduces an independent multilingual
+website architecture.
 
 ### Added
 
-- Responsive 2×2 homepage with image-based navigation.
-- Home, Technology, Partners and About sections.
-- Configurable branding, logo and favicon.
-- Three placeholder Reveal.js presentations with an embedded
-  navigation interface.
-- Shared website and presentation styles.
-- Placeholder impressum, privacy and licensing pages.
-- Optional blog and resource sections.
+#### Multilingual architecture
+
+- Configurable active languages and default language.
+- English, Hungarian and Dutch language dictionaries.
+- Independent language-specific content directories.
+- Localised navigation menus and legal footer links.
+- Integrated language selector.
+- Automatically generated language-specific Quarto profiles.
+- R-assisted creation of additional language directories.
+- Shared branding, stylesheets and visual assets.
+
+#### Panoramic landing page
+
+- Responsive panoramic landing page with a replaceable
+  hero banner.
+- Extensible image-based navigation cards.
+- Automatic wrapping of additional navigation cards.
+- Five example sections: Welcome, Technology, Partners,
+  About and Data.
+- Reusable SVG navigation illustrations.
+- Shared visual identity across language versions.
+
+#### Configurable navigation
+
+- Central navigation configuration in `navigation.yml`.
+- Language-specific navigation labels in `languages.yml`.
+- Support for internal documents and external websites.
+- Configurable navigation order and navbar visibility.
+- Optional link targets, including opening external
+  destinations in a new browser tab.
+- Security and privacy attributes for new-tab links.
+- Configuration properties reserved for automatic
+  homepage card generation.
+
+#### Rendering and publication
+
+- Independent rendering of active language versions.
+- Synchronous Quarto rendering from R.
+- Unified multilingual website assembly.
+- Reuse of identical shared assets.
+- Detection of conflicting shared files.
+- Combined website search index.
+- Combined sitemap.
+- Default language entry point.
+- Single `_site/` publication directory.
+- Intermediate build cleanup after successful publication.
+- Build progress messages and basic publication validation.
+
+#### Presentations and documentation
+
+- Language-specific Reveal.js presentations.
+- Shared presentation styling.
+- Optional news and resource sections.
+- Shared bibliography and citation style directories.
 - Reusable funding and acknowledgement components.
-- R scripts for asset generation and file validation.
-- README and ChatGPT project instructions.
+- Language-specific legal notice placeholders.
+
+#### Development infrastructure
+
+- R scripts for language configuration and migration.
+- R scripts for Quarto profile generation.
+- Quarto-compatible YAML writing.
+- Multilingual rendering and publication helpers.
+- Software and citation metadata.
+- Independent README and development history.
 
 ### Known limitations
 
+- Homepage navigation cards are still maintained manually.
+- Content translation is not automated.
+- Language switching links to the corresponding language
+  homepage rather than the equivalent current page.
+- Bootstrap and file-validation scripts require further
+  synchronisation with the multilingual architecture.
+- Clean installation from the repository template
+  requires further testing.
+- Search functionality, accessibility and cross-browser
+  compatibility require further validation.
 - Legal notices require project-specific verification.
-- Accessibility and cross-browser compatibility require further testing.
 
-## 0.1.0 — 2026-12-02
+### Development status
 
-### Added
+This is an internal development release.
 
-- Responsive 2×2 homepage with image-based navigation.
-- Home, Technology, Partners and About sections.
-- Configurable branding, logo and favicon.
-- Three placeholder Reveal.js presentations with an embedded navigation interface.
-- Shared website and presentation styles.
-- Placeholder impressum, privacy and licensing pages.
-- Optional blog and resource sections.
-- Reusable funding and acknowledgement components.
-- R scripts for asset generation and file validation.
-- README and ChatGPT project instructions.
+Copyright © 2026 Daniel Antal. All rights reserved.
 
-### Known limitations
-
-- Legal notices require project-specific verification.
-- Accessibility and cross-browser compatibility require further testing.
+The template has not yet been made available under an
+open-source licence.

@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you reuse this website starter, please cite it as follows."
+title: "Reprex Multilingual Panoramic Quarto"
+type: software
+authors:
+  - family-names: Antal
+given-names: Daniel
+orcid: "https://orcid.org/0000-0001-7513-6760"
+version: "0.1.0"
+date-released: "2026-12-05"
+repository-code: "https://github.com/dataobservatory-eu/reprex-multilingual-panoramic-quarto"
+abstract: >-
+  A reusable multilingual Quarto website starter with
+responsive panoramic landing pages, configurable navigation,
+shared branding, integrated Reveal.js presentations and
+a unified publication workflow.
+keywords:
+  - Quarto
+- multilingual websites
+- website template
+- panoramic landing page
+- responsive design
+- reproducible publishing
+- Reveal.js
+- research infrastructure
+- cultural heritage
+- observatories
