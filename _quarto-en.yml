@@ -7,7 +7,7 @@ project:
   - en/posts/**/*.qmd
   - en/resources/**/*.qmd
   - en/presentations/*.qmd
-lang: en
+lang: en-GB
 website:
   navbar:
     left:
@@ -26,9 +26,9 @@ website:
       text: Language
       menu:
       - text: Magyar
-        href: hu/index.qmd
+        href: hu/index.html
       - text: English
-        href: en/index.qmd
+        href: en/index.html
     - icon: github
       text: GitHub
       href: https://github.com/ORGANISATION/REPOSITORY

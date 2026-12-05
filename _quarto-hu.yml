@@ -7,7 +7,7 @@ project:
   - hu/posts/**/*.qmd
   - hu/resources/**/*.qmd
   - hu/presentations/*.qmd
-lang: hu
+lang: hu-HU
 website:
   navbar:
     left:
@@ -26,9 +26,9 @@ website:
       text: Nyelv
       menu:
       - text: Magyar
-        href: hu/index.qmd
+        href: hu/index.html
       - text: English
-        href: en/index.qmd
+        href: en/index.html
     - icon: github
       text: GitHub
       href: https://github.com/ORGANISATION/REPOSITORY
