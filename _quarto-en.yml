@@ -1,0 +1,47 @@
+project:
+  output-dir: _site-en
+  render:
+  - en/index.qmd
+  - en/sections/**/*.qmd
+  - en/legal/*.qmd
+  - en/posts/**/*.qmd
+  - en/resources/**/*.qmd
+  - en/presentations/*.qmd
+lang: en
+website:
+  navbar:
+    left:
+    - href: en/index.qmd
+      text: Home
+    - href: en/sections/welcome.qmd
+      text: Welcome
+    - href: en/sections/technology.qmd
+      text: Technology
+    - href: en/sections/partners.qmd
+      text: Partners
+    - href: en/sections/about.qmd
+      text: About
+    right:
+    - icon: globe
+      text: Language
+      menu:
+      - text: Magyar
+        href: https://example.org/hu/
+      - text: English
+        href: https://example.org/en/
+    - icon: github
+      text: GitHub
+      href: https://github.com/ORGANISATION/REPOSITORY
+  page-footer:
+    left: © PROJECT OWNER
+    center:
+    - text: Impressum
+      href: en/legal/impressum.qmd
+    - text: Privacy
+      href: en/legal/privacy.qmd
+    - text: Licensing
+      href: en/legal/licensing.qmd
+    right:
+    - icon: github
+      href: https://github.com/ORGANISATION/REPOSITORY
+

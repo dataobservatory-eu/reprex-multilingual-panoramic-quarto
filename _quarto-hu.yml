@@ -1,0 +1,47 @@
+project:
+  output-dir: _site-hu
+  render:
+  - hu/index.qmd
+  - hu/sections/**/*.qmd
+  - hu/legal/*.qmd
+  - hu/posts/**/*.qmd
+  - hu/resources/**/*.qmd
+  - hu/presentations/*.qmd
+lang: hu
+website:
+  navbar:
+    left:
+    - href: hu/index.qmd
+      text: Főoldal
+    - href: hu/sections/welcome.qmd
+      text: Üdvözöljük
+    - href: hu/sections/technology.qmd
+      text: Technológia
+    - href: hu/sections/partners.qmd
+      text: Partnerek
+    - href: hu/sections/about.qmd
+      text: Rólunk
+    right:
+    - icon: globe
+      text: Nyelv
+      menu:
+      - text: Magyar
+        href: https://example.org/hu/
+      - text: English
+        href: https://example.org/en/
+    - icon: github
+      text: GitHub
+      href: https://github.com/ORGANISATION/REPOSITORY
+  page-footer:
+    left: © PROJECT OWNER
+    center:
+    - text: Impresszum
+      href: hu/legal/impressum.qmd
+    - text: Adatvédelem
+      href: hu/legal/privacy.qmd
+    - text: Felhasználási feltételek
+      href: hu/legal/licensing.qmd
+    right:
+    - icon: github
+      href: https://github.com/ORGANISATION/REPOSITORY
+
