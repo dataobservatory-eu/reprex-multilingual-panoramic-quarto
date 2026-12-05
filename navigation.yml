@@ -1,0 +1,34 @@
+home:
+  href: index.qmd
+  navbar: true
+  card: false
+
+welcome:
+  href: sections/welcome.qmd
+  image: sections/welcome.svg
+  navbar: true
+  card: true
+
+technology:
+  href: sections/technology.qmd
+  image: sections/technology.svg
+  navbar: true
+  card: true
+
+partners:
+  href: sections/partners.qmd
+  image: sections/partners.svg
+  navbar: true
+  card: true
+
+about:
+  href: sections/about.qmd
+  image: sections/about.svg
+  navbar: true
+  card: true
+
+data:
+  href: sections/data.qmd
+  image: sections/data.svg
+  navbar: true
+  card: true
