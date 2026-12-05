@@ -1,7 +1,0 @@
----
-title: Licensing and attribution
----
-
-This starter is derived in part from the [OPEN-HERIT website source](https://github.com/dataobservatory-eu/open-herit/), distributed under GPL-3.0. See the repository's `LICENSE` file.
-
-Add the licences, copyright owners, attributions, and reuse conditions for original text, illustrations, photographs, logos, and datasets. Do not presume project logos or third-party assets are available for reuse.

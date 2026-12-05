@@ -1,9 +1,0 @@
-format:
-  revealjs:
-    width: 1600
-    height: 900
-    slide-number: true
-    transition: none
-    css:
-      - ../css/brand.css
-      - ../css/presentation.css

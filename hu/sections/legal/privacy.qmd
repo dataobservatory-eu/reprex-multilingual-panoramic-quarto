@@ -1,7 +1,0 @@
----
-title: Privacy
----
-
-**Template only — not a privacy policy. Do not publish without review.**
-
-Identify the data controller, purposes, legal bases, retention periods, hosting, analytics, embedded services, contact details, and applicable individual rights based on the actual website configuration. Do not assume a static Quarto site collects no personal data.
