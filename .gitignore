@@ -5,6 +5,9 @@
 /.quarto/
 **/*.quarto_ipynb
 
+# site builder
+/_build/
+
 # History files
 .Rhistory
 .Rapp.history

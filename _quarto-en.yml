@@ -1,5 +1,5 @@
 project:
-  output-dir: _site-en
+  output-dir: _build/en
   render:
   - en/index.qmd
   - en/sections/**/*.qmd
@@ -26,9 +26,9 @@ website:
       text: Language
       menu:
       - text: Magyar
-        href: https://example.org/hu/
+        href: hu/index.qmd
       - text: English
-        href: https://example.org/en/
+        href: en/index.qmd
     - icon: github
       text: GitHub
       href: https://github.com/ORGANISATION/REPOSITORY

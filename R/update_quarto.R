@@ -73,7 +73,6 @@ update_quarto <- function() {
   # Preserve shared website settings
   navbar_right <- quarto$website$navbar$right
   footer <- quarto$website$`page-footer`
-  site_url <- sub("/+$", "", quarto$website$`site-url`)
 
   # Generate language profiles
   for (language in languages) {
@@ -94,7 +93,7 @@ update_quarto <- function() {
 
       list(
         text = config$languages[[code]]$name,
-        href = paste0(site_url, "/", code, "/")
+        href = paste0(code, "/index.qmd")
       )
     })
 
@@ -116,12 +115,12 @@ update_quarto <- function() {
     # Profile configuration
     profile <- list(
       project = list(
-        `output-dir` = paste0("_site-", language),
+        `output-dir` = paste0("_build/", language),
         render = as.list(
           paste(language, patterns, sep = "/")
         )
       ),
-      lang = language,
+      lang = dictionary$locale,
       website = list(
         navbar = list(
           left = navbar_left,
