@@ -21,6 +21,10 @@ website:
       text: Partnerek
     - href: hu/sections/about.qmd
       text: Rólunk
+    - href: hu/sections/data.qmd
+      text: Adatok
+    - href: https://reprex.nl/
+      text: Reprex
     right:
     - icon: globe
       text: Nyelv

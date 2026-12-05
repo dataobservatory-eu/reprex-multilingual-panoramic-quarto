@@ -21,6 +21,10 @@ website:
       text: Partners
     - href: en/sections/about.qmd
       text: About
+    - href: en/sections/data.qmd
+      text: Data
+    - href: https://reprex.nl/
+      text: Reprex
     right:
     - icon: globe
       text: Language

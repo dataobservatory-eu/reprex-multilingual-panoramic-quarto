@@ -16,6 +16,7 @@ languages:
       resources: Resources
       presentations: Presentations
       data: Data
+      reprex: Reprex
     footer:
       impressum: Impressum
       privacy: Privacy
@@ -37,6 +38,7 @@ languages:
       resources: Tudástár
       presentations: Prezentációk
       data: Adatok
+      reprex: Reprex
     footer:
       impressum: Impresszum
       privacy: Adatvédelem
@@ -58,6 +60,7 @@ languages:
       resources: Bronnen
       presentations: Presentaties
       data: Data
+      reprex: Reprex
     footer:
       impressum: Colofon
       privacy: Privacy

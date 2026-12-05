@@ -32,3 +32,10 @@ data:
   image: sections/data.svg
   navbar: true
   card: true
+
+
+reprex:
+  href: https://reprex.nl/
+  navbar: true
+  card: false
+  target: "_blank"
