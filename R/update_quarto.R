@@ -5,7 +5,6 @@
 # update_quarto()
 
 update_quarto <- function() {
-
   here::i_am("R/update_quarto.R")
 
   source(here::here("R", "write_quarto_yaml.R"))
@@ -28,9 +27,9 @@ update_quarto <- function() {
   default <- config$default
 
   if (!length(languages) ||
-      anyNA(languages) ||
-      any(!grepl("^[a-z]{2}$", languages)) ||
-      anyDuplicated(languages)) {
+    anyNA(languages) ||
+    any(!grepl("^[a-z]{2}$", languages)) ||
+    anyDuplicated(languages)) {
     stop("Invalid active languages in languages.yml.")
   }
 
@@ -56,41 +55,83 @@ update_quarto <- function() {
     "presentations/*.qmd"
   )
 
-  navigation <- c(
-    home = "index.qmd",
-    welcome = "sections/welcome.qmd",
-    technology = "sections/technology.qmd",
-    partners = "sections/partners.qmd",
-    about = "sections/about.qmd"
-  )
+  ## Create navigation ------------------------------------------
 
+  # Read and validate navigation configuration.
+  navigation_path <- here::here("navigation.yml")
+
+  if (!file.exists(navigation_path)) {
+    stop("Missing navigation.yml.")
+  }
+
+  navigation <- yaml::read_yaml(navigation_path)
+
+  if (!length(navigation) ||
+    is.null(names(navigation)) ||
+    anyDuplicated(names(navigation))) {
+    stop("Invalid navigation configuration.")
+  }
+
+  for (key in names(navigation)) {
+    href <- navigation[[key]]$href
+
+    if (!is.character(href) ||
+      length(href) != 1L ||
+      is.na(href) ||
+      !nzchar(href)) {
+      stop("Missing or invalid navigation href: ", key)
+    }
+  }
+
+  navbar_keys <- names(navigation)[
+    vapply(
+      navigation,
+      function(x) !identical(x$navbar, FALSE),
+      logical(1)
+    )
+  ]
+
+  message("Navigation destinations: ", length(navigation))
+  message("Navbar entries: ", length(navbar_keys))
+
+  # Create legal -----------------------
   legal <- c(
     impressum = "legal/impressum.qmd",
     privacy = "legal/privacy.qmd",
     licensing = "legal/licensing.qmd"
   )
 
-  # Preserve shared website settings
+  # Preserve shared website settings --------------
   navbar_right <- quarto$website$navbar$right
   footer <- quarto$website$`page-footer`
 
-  # Generate language profiles
+  # Generate language profiles -----------------------------
   for (language in languages) {
-
     dictionary <- config$languages[[language]]
 
     # Main navigation
-    navbar_left <- lapply(names(navigation), function(key) {
+    navbar_left <- lapply(navbar_keys, function(key) {
+
+      href <- navigation[[key]]$href
+      label <- dictionary$navigation[[key]]
+
+      if (is.null(label) || !nzchar(label)) {
+        stop("Missing navigation label: ", language, "/", key)
+      }
+
+      # Preserve absolute URLs and site-relative links.
+      if (!grepl("^([a-zA-Z][a-zA-Z0-9+.-]*:|/|#)", href)) {
+        href <- paste(language, href, sep = "/")
+      }
 
       list(
-        href = paste(language, navigation[[key]], sep = "/"),
-        text = dictionary$navigation[[key]]
+        href = href,
+        text = label
       )
     })
 
     # Language selector
     language_menu <- lapply(languages, function(code) {
-
       list(
         text = config$languages[[code]]$name,
         href = paste0(code, "/index.html")
@@ -105,7 +146,6 @@ update_quarto <- function() {
 
     # Localised footer
     footer_center <- lapply(names(legal), function(key) {
-
       list(
         text = dictionary$footer[[key]],
         href = paste(language, legal[[key]], sep = "/")

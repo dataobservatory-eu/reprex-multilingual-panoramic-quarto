@@ -19,43 +19,21 @@ unlink(
 )
 
 source(here::here("R", "update_quarto.R"))
-
 update_quarto()
 
-quarto::quarto_render(
-  input = here::here(),
-  profile = "hu"
-)
+source(here::here("R", "render_site.R"))
+render_site()
 
-html <- readLines(
-  here::here("_build", "hu", "hu", "index.html"),
-  encoding = "UTF-8",
-  warn = FALSE
-)
-
-grep(
-  'href=.*(hu|en)/index',
-  html,
-  value = TRUE
-)
-
-browseURL(
-  here::here("_site-hu", "hu", "index.html")
-)
-
-quarto::quarto_render(
-  input = here::here(),
-  profile = "hu"
-)
-
-quarto::quarto_render(
-  input = here::here(),
-  profile = "en"
-)
-
-browseURL(
-  here::here("_site-en", "en", "index.html")
-)
+browseURL(here::here("_site", "index.html"))
 
 
 dir(here::here(), recursive = TRUE)
+list.files(
+  here::here("_build"),
+  pattern = "^index\\.html$",
+  recursive = TRUE
+)
+
+file.exists(
+  here::here("_build", "hu", "hu", "index.html")
+)

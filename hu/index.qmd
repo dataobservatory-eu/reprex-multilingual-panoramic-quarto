@@ -11,38 +11,38 @@ format:
 
 ::: {.panoramic-content}
 
-## Explore our project {.explore-heading}
+## Projektünről {.explore-heading}
 
 :::: {.panoramic-navigation}
 
 ::: {.panoramic-card}
 [![](sections/welcome.svg){fig-alt=""}](sections/welcome.qmd)
 
-[Home](sections/welcome.qmd)
+[Kezdőlap](sections/welcome.qmd)
 :::
 
 ::: {.panoramic-card}
 [![](sections/technology.svg){fig-alt=""}](sections/technology.qmd)
 
-[Technology](sections/technology.qmd)
+[Technológia](sections/technology.qmd)
 :::
 
 ::: {.panoramic-card}
-[![](sections/data.svg){fig-alt=""}](sections/data.qmd)
+[![](sections/data-hu.svg){fig-alt=""}](sections/data.qmd)
 
-[Data](sections/data.qmd)
+[Adatok](sections/data.qmd)
 :::
 
 ::: {.panoramic-card}
 [![](sections/partners.svg){fig-alt=""}](sections/partners.qmd)
 
-[Partners](sections/partners.qmd)
+[Partnerek](sections/partners.qmd)
 :::
 
 ::: {.panoramic-card}
 [![](sections/about.svg){fig-alt=""}](sections/about.qmd)
 
-[About](sections/about.qmd)
+[Rólunk](sections/about.qmd)
 :::
 
 ::::
