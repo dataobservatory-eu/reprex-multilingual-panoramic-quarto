@@ -1,0 +1,8 @@
+---
+title: Adatok
+description: A projekt adatai és adatállományai
+image: data.svg
+---
+
+A projekt adatainak, adatállományainak és
+adatszolgáltatásainak bemutatása.

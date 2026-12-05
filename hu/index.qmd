@@ -28,6 +28,12 @@ format:
 :::
 
 ::: {.panoramic-card}
+[![](sections/data.svg){fig-alt=""}](sections/data.qmd)
+
+[Data](sections/data.qmd)
+:::
+
+::: {.panoramic-card}
 [![](sections/partners.svg){fig-alt=""}](sections/partners.qmd)
 
 [Partners](sections/partners.qmd)
