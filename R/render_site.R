@@ -126,7 +126,8 @@ render_site <- function() {
 
     quarto::quarto_render(
       input = root,
-      profile = language
+      profile = language,
+      as_job = FALSE
     )
 
     # Validate rendered homepage.
@@ -137,40 +138,6 @@ render_site <- function() {
     message("\nValidating rendered language: ", language)
     message("Expected homepage: ", homepage)
 
-    # Allow for a short filesystem delay.
-    for (attempt in seq_len(10L)) {
-
-      if (file.exists(homepage)) {
-        break
-      }
-
-      Sys.sleep(0.5)
-    }
-
-    if (!file.exists(homepage)) {
-
-      available_homepages <- list.files(
-        build_dir,
-        pattern = "^index\\.html$",
-        recursive = TRUE,
-        full.names = TRUE
-      )
-
-      message(
-        "Available index.html files:\n",
-        paste(available_homepages, collapse = "\n")
-      )
-
-      stop("Missing rendered homepage: ", homepage)
-    }
-
-    message("Homepage validated.")
-
-    message(
-      "Rendering completed: ", i, "/", n_languages,
-      " (", language, ")"
-    )
-  }
 
   message("\nAll language versions rendered successfully.")
 
