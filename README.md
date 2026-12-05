@@ -1,111 +1,333 @@
-# Quarto 2×2 Website Starter
+# Reprex Multilingual Panoramic Quarto
 
 [![REPREX](https://img.shields.io/badge/technology-reprex-4EC0E4.svg)](https://reprex.nl/)
 [![dataobservatory](https://img.shields.io/badge/ecosystem-dataobservatory.eu-3EA135.svg)](https://github.com/dataobservatory-eu/)
 
-A lightweight, reusable Quarto website starter for research
-initiatives, observatory modules, partnerships and organisational
-websites.
+A reusable multilingual Quarto website starter for research
+initiatives, cultural institutions, observatories, partnerships
+and organisational websites.
 
-The starter provides two interchangeable homepage layouts,
-configurable branding, reusable section pages, presentations,
-documentation resources and legal notice placeholders.
+The template combines a responsive panoramic landing page,
+configurable multilingual navigation, shared visual identity,
+reusable presentations and documentation resources with a
+unified website publication workflow.
 
-**Status:** v0.1.1 — internal development release.
+**Status:** Internal development, preparing v0.1.0.
+
 Content, illustrations, logos and legal wording are placeholders.
 
-## Homepage layouts
+## Features
 
-Two alternative landing page designs are available.
+- Responsive panoramic landing page.
+- Extensible image-based navigation cards.
+- Configurable languages and default language.
+- Localised navigation menus and legal links.
+- Language selector integrated into the navigation bar.
+- Internal and external navigation destinations.
+- Configurable link targets.
+- Shared branding, illustrations and visual assets.
+- Language-specific content and presentations.
+- Combined website search index and sitemap.
+- Single publication directory.
+- Native Quarto documents and CSS.
+- R-assisted configuration and rendering.
 
-### 2×2 grid
+No additional JavaScript framework is required.
 
-A responsive two-by-two grid of image-based navigation cards
-leading to the Welcome, Technology, Partners and About sections.
+## Panoramic landing page
 
-This layout uses Quarto's native listing functionality and is
-particularly suitable for research projects, institutional
-websites and smaller initiatives.
+The homepage consists of a wide, replaceable hero banner,
+image-based navigation cards and introductory text.
 
-### Panoramic landing page
+The example website contains five principal sections:
 
-A wide, replaceable hero banner followed by a horizontal row
-of four navigation cards and introductory text.
+- Welcome
+- Technology
+- Partners
+- About
+- Data
 
-The cards wrap into two columns on smaller screens.
-This layout is particularly suitable for cultural institutions,
-observatories, collections and projects with a strong visual
-identity.
+The number of sections is not fixed. Additional navigation
+cards automatically wrap into new rows.
 
-The panoramic layout is a visual landing page, not a catalogue
-or search application.
+The desktop layout uses four columns. On smaller screens,
+the cards are arranged in two columns.
 
-Both layouts share the same branding, navigation, section pages,
-presentations and legal notices.
+The panoramic layout is a visual landing page, not a
+catalogue or search application.
+
+## Requirements
+
+- [Quarto](https://quarto.org/)
+- [R](https://www.r-project.org/)
+- An editor supporting Quarto documents, such as RStudio
+  or Visual Studio Code.
+
+The multilingual configuration and rendering workflow
+requires the following R packages:
+
+```r
+install.packages(c(
+  "here",
+  "yaml",
+  "quarto",
+  "jsonlite",
+  "xml2"
+))
+```
+
+The optional `rsvg` package can be used to convert SVG
+illustrations into PNG images.
 
 ## Quick start
 
-1. Open `quarto_2x2_website.Rproj` in RStudio, or navigate to
-   the repository root.
-2. Select the preferred homepage layout.
-3. Run `quarto preview` in a terminal, or use RStudio's
-   Quarto preview.
-4. Edit the site title, URL, GitHub links, navigation and
-   footer in `_quarto.yml`.
-5. Edit the colours in `css/brand.css` and replace the logo,
-   favicon and navigation illustrations.
-6. Replace the hero banner if using the panoramic layout.
-7. Replace placeholder content in `sections/`.
-8. Prepare appropriate legal notices under `legal/`
-   before publishing.
+Create an independent repository from this starter and
+open the RStudio project or navigate to the repository root.
 
-The committed repository contains the starter assets.
-The bootstrap script is not required for normal use of an
-existing, complete repository.
+The example website is configured with Hungarian and English
+language versions, with Hungarian as the default language.
 
-## Selecting a homepage layout
-
-The active homepage is always `index.qmd` in the repository root.
-
-Alternative homepage sources are stored in `layouts/` and are
-excluded from website rendering. They are intended to be copied
-to the repository root, not rendered directly.
-
-### Activate the 2×2 grid
-
-From the repository root, run in R:
+Generate the language-specific Quarto configurations:
 
 ```r
-file.copy(
-  "layouts/grid.qmd",
-  "index.qmd",
-  overwrite = TRUE
-)
+source(here::here("R", "update_quarto.R"))
+update_quarto()
 ```
 
-### Activate the panoramic layout
+Render and assemble the complete multilingual website:
 
 ```r
-file.copy(
-  "layouts/panoramic.qmd",
-  "index.qmd",
-  overwrite = TRUE
-)
+source(here::here("R", "render_site.R"))
+render_site()
 ```
 
-Both commands overwrite the active homepage.
-Save any customised homepage content before switching layouts.
+The completed website is published locally in `_site/`.
 
-After selecting a layout, run:
+Open `_site/index.html` to access the default language version.
 
-```bash
-quarto preview
+## Repository structure
+
+```text
+.
+├── R/
+├── bib/
+├── csl/
+├── css/
+├── images/
+│   ├── brand/
+│   └── hero/
+├── layouts/
+├── en/
+│   ├── includes/
+│   ├── legal/
+│   ├── posts/
+│   ├── presentations/
+│   ├── resources/
+│   ├── sections/
+│   └── index.qmd
+├── hu/
+│   ├── includes/
+│   ├── legal/
+│   ├── posts/
+│   ├── presentations/
+│   ├── resources/
+│   ├── sections/
+│   └── index.qmd
+├── _quarto.yml
+├── _quarto-en.yml
+├── _quarto-hu.yml
+├── languages.yml
+├── navigation.yml
+└── index.qmd
 ```
 
-The alternative layouts do not require changes to the global
-website configuration or the shared section pages.
+Language directories contain independently editable content.
 
-## Customising the panoramic banner
+Branding, layout rules, bibliographies, citation styles
+and build infrastructure are shared across languages.
+
+## Configuration
+
+The website separates global configuration, language
+configuration and navigation structure.
+
+| File | Purpose |
+|---|---|
+| `_quarto.yml` | Shared Quarto configuration and website metadata |
+| `languages.yml` | Active languages, default language and translated labels |
+| `navigation.yml` | Navigation destinations and display preferences |
+| `_quarto-<language>.yml` | Generated language-specific Quarto profile |
+| `css/brand.css` | Project-specific visual identity |
+| `css/styles.css` | Shared layout and accessibility rules |
+| `css/panoramic.css` | Panoramic homepage layout |
+| `css/presentation.css` | Presentation-specific styling |
+
+The language-specific Quarto profiles are generated from
+the shared configuration files.
+
+Regenerate these profiles after changing the language
+or navigation configuration.
+
+## Language configuration
+
+The `languages.yml` file defines the active languages,
+the default language and the language dictionaries.
+
+The example configuration uses:
+
+```yaml
+default: hu
+active:
+- hu
+- en
+```
+
+Each language dictionary contains:
+
+- Language name.
+- Locale.
+- Navigation labels.
+- Legal footer labels.
+- Interface labels.
+
+English, Hungarian and Dutch dictionaries are included.
+
+Additional languages can be defined by extending the
+configuration with the corresponding translated labels.
+
+Language-specific content is stored in directories named
+after the language code.
+
+For example:
+
+```text
+en/sections/technology.qmd
+hu/sections/technology.qmd
+```
+
+The filenames remain consistent across languages, while
+the titles, descriptions and content can be translated
+independently.
+
+The language selector links to the homepage of each
+active language version.
+
+Content translation is not automated.
+
+## Navigation configuration
+
+The `navigation.yml` file defines the navigation destinations
+and their order.
+
+For example:
+
+```yaml
+home:
+  href: index.qmd
+  navbar: true
+  card: false
+
+technology:
+  href: sections/technology.qmd
+  image: sections/technology.svg
+  navbar: true
+  card: true
+
+data:
+  href: sections/data.qmd
+  image: sections/data.svg
+  navbar: true
+  card: true
+```
+
+The configuration supports the following properties:
+
+| Property | Purpose |
+|---|---|
+| `href` | Internal document path or external URL |
+| `image` | Homepage navigation illustration |
+| `navbar` | Include the destination in the navigation bar |
+| `card` | Intended homepage card visibility |
+| `target` | Optional link target |
+
+The translated navigation labels are maintained in
+`languages.yml`.
+
+Internal document paths are resolved relative to the
+corresponding language directory.
+
+Absolute URLs are preserved.
+
+### External navigation
+
+A navigation destination does not require a local Quarto
+document.
+
+For example:
+
+```yaml
+reprex:
+  href: https://reprex.nl/
+  navbar: true
+  card: false
+  target: "_blank"
+```
+
+This creates a navigation menu item linking to the Reprex
+website in a new browser tab.
+
+External destinations can be used to connect related
+observatories, institutional websites, applications,
+repositories and other online services.
+
+### Adding a section
+
+To add another internal section:
+
+1. Create the corresponding `.qmd` document in each
+   active language directory.
+2. Add the navigation illustrations, if required.
+3. Add the destination to `navigation.yml`.
+4. Add its translated labels to `languages.yml`.
+5. Add the homepage card to each language's `index.qmd`,
+   if required.
+6. Regenerate the Quarto profiles and render the website.
+
+The panoramic layout does not require CSS modifications
+when additional cards are introduced.
+
+**Current limitation:** Navbar generation is configuration-driven.
+Homepage navigation cards are still maintained manually.
+Automatic card generation from the `card` and `image`
+properties is planned.
+
+## Branding and visual identity
+
+Project-specific colours are defined separately from
+the shared layout rules in `css/brand.css`.
+
+The default visual identity uses:
+
+| Variable | Default |
+|---|---|
+| Primary colour | `#243746` |
+| Accent colour | `#F2C230` |
+| Link colour | `#806000` |
+| Border colour | `#c5cdd3` |
+
+Shared branding assets are located in `images/brand/`.
+
+Replace the logo and favicon when creating an independent
+website.
+
+Navigation illustrations are stored in the corresponding
+language-specific `sections/` directories.
+
+The placeholder SVG illustrations contain static colour
+values. Changing the CSS variables does not automatically
+recolour these assets.
+
+### Panoramic banner
 
 The panoramic layout uses:
 
@@ -117,183 +339,193 @@ The recommended banner aspect ratio is 3:1, for example
 2400 × 800 pixels.
 
 Replace `banner.png` with a project-specific illustration
-or photograph. Other image formats can be used by updating
-the corresponding background-image path in `css/panoramic.css`.
+or photograph.
 
-To regenerate the PNG from the SVG source, use the optional
-R package `rsvg`:
+To regenerate the PNG from the SVG source, use:
 
 ```r
 rsvg::rsvg_png(
-  svg = "images/hero/banner.svg",
-  file = "images/hero/banner.png",
+  svg = here::here("images", "hero", "banner.svg"),
+  file = here::here("images", "hero", "banner.png"),
   width = 2400,
   height = 800
 )
 ```
 
 The banner is cropped responsively using CSS.
+
 Keep important visual elements away from the image edges.
-
-## Site layout
-
-| Path | Purpose |
-|---|---|
-| `_quarto.yml` | Global site configuration, metadata, navigation and footer |
-| `index.qmd` | Active homepage |
-| `layouts/grid.qmd` | Alternative 2×2 homepage source |
-| `layouts/panoramic.qmd` | Alternative panoramic homepage source |
-| `css/brand.css` | Project-specific colour variables |
-| `css/styles.css` | Shared responsive layout and accessibility rules |
-| `css/panoramic.css` | Panoramic homepage layout |
-| `css/presentation.css` | Presentation-specific styling |
-| `sections/welcome.qmd` | Introduction to the project |
-| `sections/technology.qmd` | Technology, methods and presentations |
-| `sections/partners.qmd` | Partners and collaboration |
-| `sections/about.qmd` | Purpose, team and governance |
-| `sections/*.svg` | Replaceable navigation illustrations |
-| `sections/partners/` | Individual partner pages |
-| `images/brand/` | Replaceable logo and favicon |
-| `images/hero/` | Panoramic banner assets |
-| `presentations/` | Reusable Reveal.js presentations |
-| `legal/` | Impressum, privacy and licensing placeholders |
-| `posts/` | Optional news and blog posts |
-| `resources/` | Optional tutorials and documentation |
-| `includes/` | Funding and acknowledgement components |
-| `bib/` and `csl/` | Bibliography and citation style sources |
-| `R/check_site.R` | Basic file-presence checks |
-| `R/source.R` | Starter-assets bootstrap script |
-| `R/source_presentations.R` | Presentation asset generation |
-| `R/render_site.R` | Site rendering helper |
-| `codemeta.json` | Software metadata |
-| `CITATION.cff.R` | Citation metadata source script |
-| `CHANGELOG.md` | Development and release history |
-| `PROJECT_INSTRUCTIONS.md` | ChatGPT project instructions |
-
-## Branding and visual identity
-
-Project-specific colours are defined separately from the
-shared layout rules in `css/brand.css`.
-
-The default visual identity uses:
-
-| Variable | Default |
-|---|---|
-| Primary colour | `#243746` |
-| Accent colour | `#F2C230` |
-| Link colour | `#806000` |
-| Border colour | `#c5cdd3` |
-
-Replace the logo, favicon, navigation illustrations and hero
-banner when creating an independent website.
-
-The placeholder SVG illustrations contain static colour
-values. Changing the CSS variables does not automatically
-recolour these assets.
 
 ## Presentations and documentation
 
-The starter includes three placeholder Reveal.js presentations:
+Each language version includes three placeholder
+Reveal.js presentations:
 
 - Concepts
 - Methods
 - Applications
 
 These provide a reusable structure for explaining the
-conceptual foundations, methodology and practical applications
-of a project.
+conceptual foundations, methodology and practical
+applications of a project.
 
-The presentations can be customised independently of the
-homepage layout.
+Presentation styling is shared across languages.
 
-The optional `resources/` directory can be used for tutorials,
-specifications, publications and supporting documentation.
+The optional `resources/` directories can be used for
+tutorials, specifications, publications and supporting
+documentation.
 
-Bibliographies and citation styles can be maintained in
-`bib/` and `csl/`.
+The optional `posts/` directories can be used for news
+and blog posts.
 
-## Making a different website
+Bibliographies and citation styles are maintained in
+the shared `bib/` and `csl/` directories.
 
-Create an independent repository from the starter, then:
+## R infrastructure
 
-1. Select the preferred homepage layout.
+The `R/` directory contains the configuration, maintenance
+and rendering scripts.
+
+| Script | Purpose |
+|---|---|
+| `configure_languages.R` | Create the language configuration |
+| `create_languages.R` | Create or migrate language directories |
+| `update_language_paths.R` | Adjust paths to shared assets |
+| `update_quarto.R` | Generate language-specific Quarto profiles |
+| `write_quarto_yaml.R` | Write Quarto-compatible YAML |
+| `render_site.R` | Render and assemble the multilingual website |
+| `build_website.R` | Website build orchestration |
+| `check_site.R` | Basic website file checks |
+| `source.R` | Original starter-assets bootstrap script |
+| `source_presentations.R` | Presentation asset generation |
+
+The committed repository contains the example website
+and its assets.
+
+The bootstrap script is not required for normal use
+of an existing, complete repository.
+
+The original bootstrap and validation scripts require
+further synchronisation with the multilingual architecture.
+
+## Rendering and publication
+
+Each active language is rendered independently using
+a generated Quarto profile.
+
+The intermediate language builds are assembled into
+a single publication directory.
+
+The rendering workflow:
+
+1. Validates the language configuration.
+2. Renders each active language.
+3. Validates the rendered language homepages.
+4. Combines the language-specific websites.
+5. Reuses identical shared assets.
+6. Combines the search indexes.
+7. Combines the sitemap entries.
+8. Creates the default language entry point.
+9. Validates and publishes the assembled website.
+10. Removes intermediate build files after success.
+
+The resulting publication structure is:
+
+```text
+_site/
+├── index.html
+├── en/
+│   ├── index.html
+│   └── ...
+├── hu/
+│   ├── index.html
+│   └── ...
+├── css/
+├── images/
+├── site_libs/
+├── search.json
+├── sitemap.xml
+└── robots.txt
+```
+
+The root `index.html` redirects visitors to the configured
+default language.
+
+The entire `_site/` directory can be deployed to a
+static website hosting service.
+
+Intermediate builds are stored in `_build/`.
+
+Neither `_site/`, `_build/` nor Quarto cache files
+should be committed to the repository.
+
+## Making an independent website
+
+Create an independent repository from this starter, then:
+
+1. Configure the active languages and default language.
 2. Change the project name, description and site URL.
-3. Replace GitHub repository links and footer information.
-4. Customise the branding colours and visual assets.
-5. Replace the four principal section pages.
-6. Add verified partner profiles and funding acknowledgements.
-7. Customise or remove the example presentations.
-8. Prepare project-specific legal notices.
-9. Review all links and render the website.
+3. Replace GitHub links and footer information.
+4. Configure the navigation destinations.
+5. Customise the branding colours and visual assets.
+6. Replace the panoramic banner.
+7. Replace and translate the example section pages.
+8. Add verified partner profiles and funding acknowledgements.
+9. Customise or remove the example presentations.
+10. Prepare project-specific legal notices.
+11. Regenerate the Quarto profiles.
+12. Render and review the complete multilingual website.
 
-For the grid homepage, change the card sequence through
-`listing.contents` in `index.qmd`.
+The underlying website infrastructure and shared
+layout rules need not change for ordinary customisation.
 
-For the panoramic homepage, edit the navigation card blocks
-in `index.qmd`.
+## Validation
 
-Update the corresponding source in `layouts/` if the changes
-should be retained when switching layouts later.
+Before publishing an independent website, review:
 
-The underlying website infrastructure and shared CSS need
-not change.
+- All active language homepages.
+- Internal and external navigation links.
+- Language switching.
+- Default language redirection.
+- Desktop and mobile layouts.
+- Keyboard accessibility and colour contrast.
+- Image cropping and alternative text.
+- Website search functionality.
+- Sitemap and website metadata.
+- Presentation links and shared assets.
+- Legal notices and privacy disclosures.
 
-## Validation and rendering
+The site URL in `_quarto.yml` must be updated before
+publication to ensure that generated website metadata
+and sitemap URLs refer to the correct website.
 
-The basic file-presence check requires the R package `here`.
-
-```r
-source("R/check_site.R")
-```
-
-This checks the principal website files but does not validate
-Quarto syntax, rendered appearance or all optional assets.
-
-Preview the website locally:
-
-```bash
-quarto preview
-```
-
-Render the complete website:
-
-```bash
-quarto render
-```
-
-The rendered website is written to `_site/`.
-
-Before publication, review desktop and mobile layouts,
-navigation links, image cropping, keyboard accessibility,
-colour contrast and legal notices.
-
-## Bootstrap and maintenance
-
-The original starter-assets generator is located at
-`R/source.R`.
-
-It creates missing assets without overwriting existing
-files, although it may extend `.gitignore`.
-
-The bootstrap script currently contains legacy homepage
-paths and attribution text from the initial development
-version. It requires synchronisation with the current
-repository before being used to regenerate missing assets.
-
-For normal use, work directly with the committed source
-files.
+The example legal notices are placeholders, not
+verified legal documents.
 
 ## Boundaries
 
-- This is a reusable Quarto website starter, not a Quarto
-  extension, CMS, catalogue application or R package.
+- This is a reusable Quarto website starter, not a
+  Quarto extension, CMS, catalogue application or R package.
+- Content translation is not automated.
+- Homepage navigation card generation is not yet automated.
+- The alternative layouts retained from the original
+  starter are not the active multilingual homepages.
 - No additional JavaScript framework is required.
-- The alternative homepage sources are not published as
-  independent website pages.
-- Neither `_site/` nor Quarto cache files should be committed.
-- Legal notices are placeholders, not verified legal documents.
 - Site owners must verify external links, rights to assets,
   accessibility and privacy disclosures.
+
+## Related projects
+
+This template builds on the author's earlier website
+development work.
+
+- [Quarto 2×2 Website Starter](https://github.com/Eviota/quarto_2x2_website)
+- [OPEN-HERIT](https://github.com/dataobservatory-eu/open-herit)
+- [Reprex](https://reprex.nl/)
+- [Data Observatory](https://dataobservatory.eu/)
+
+The original Quarto 2×2 Website Starter remains a separate,
+lightweight monolingual website starter.
 
 ## Copyright and development status
 
@@ -301,27 +533,32 @@ Copyright © 2026 Daniel Antal. All rights reserved.
 
 Developed by Daniel Antal.
 
-This repository contains a reusable Quarto website starter
-developed from the author's earlier website projects,
-including OPEN-HERIT.
+This repository contains a reusable multilingual Quarto
+website starter developed from the author's earlier
+website projects.
 
-Version 0.1.1 is an internal development release.
-The starter has not yet been made available under an
-open-source licence. Redistribution and reuse require
-permission from the copyright holder.
+The starter is currently under internal development.
+It has not yet been made available under an open-source
+licence.
 
-Third-party components and assets remain subject to their
-respective licences.
+Redistribution and reuse require permission from the
+copyright holder.
+
+Third-party components and assets remain subject to
+their respective licences.
 
 ## Development roadmap
 
-- Synchronise the bootstrap script with the current file
-  inventory and copyright notices.
-- Extend validation to cover both homepage layouts.
-- Simplify homepage layout selection.
-- Consolidate project naming and branding configuration.
+- Generate homepage navigation cards from `navigation.yml`.
+- Improve language configuration and validation.
+- Simplify adding and removing language versions.
+- Improve language-specific branding options.
+- Synchronise the bootstrap script with the multilingual
+  repository structure.
+- Extend website validation.
 - Improve accessibility and cross-browser compatibility.
-- Document deployment workflows.
-- Prepare additional reusable landing page layouts.
+- Document static website deployment workflows.
+- Validate a clean installation from the repository template.
+- Prepare the initial v0.1.0 release.
 
 See [CHANGELOG.md](CHANGELOG.md) for the development history.

@@ -27,43 +27,5 @@ render_site()
 browseURL(here::here("_site", "index.html"))
 
 
-dir(here::here(), recursive = TRUE)
-list.files(
-  here::here("_build"),
-  pattern = "^index\\.html$",
-  recursive = TRUE
-)
 
-file.exists(
-  here::here("_build", "hu", "hu", "index.html")
-)
-
-config <- yaml::read_yaml(here::here("languages.yml"))
-
-config$languages$hu$navigation$data
-config$languages$en$navigation$data
-
-
-config <- yaml::read_yaml(here::here("languages.yml"))
-
-config$languages$hu$navigation$data <- "Adatok"
-config$languages$en$navigation$data <- "Data"
-config$languages$nl$navigation$data <- "Data"
-
-source(here::here("R", "write_quarto_yaml.R"))
-
-write_quarto_yaml(
-  config,
-  here::here("languages.yml")
-)
-
-
-config <- yaml::read_yaml(here::here("languages.yml"))
-
-for (language in names(config$languages)) {
-  config$languages[[language]]$navigation$reprex <- "Reprex"
-}
-
-source(here::here("R", "write_quarto_yaml.R"))
-write_quarto_yaml(config, here::here("languages.yml"))
 
