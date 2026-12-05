@@ -1,0 +1,212 @@
+[
+  {
+    "objectID": "hu/presentations/methods.html#introduction",
+    "href": "hu/presentations/methods.html#introduction",
+    "title": "Methods and tools",
+    "section": "Introduction",
+    "text": "Introduction\nIntroduce the principal methods and technologies."
+  },
+  {
+    "objectID": "hu/presentations/methods.html#methods",
+    "href": "hu/presentations/methods.html#methods",
+    "title": "Methods and tools",
+    "section": "Methods",
+    "text": "Methods\n\nFirst method\nSecond method\nThird method"
+  },
+  {
+    "objectID": "hu/presentations/methods.html#technical-architecture",
+    "href": "hu/presentations/methods.html#technical-architecture",
+    "title": "Methods and tools",
+    "section": "Technical architecture",
+    "text": "Technical architecture\nReplace this slide with an architecture diagram."
+  },
+  {
+    "objectID": "hu/presentations/methods.html#tools-and-documentation",
+    "href": "hu/presentations/methods.html#tools-and-documentation",
+    "title": "Methods and tools",
+    "section": "Tools and documentation",
+    "text": "Tools and documentation\nAdd links to software and technical documentation.\nBack to resources"
+  },
+  {
+    "objectID": "hu/presentations/concepts.html#introduction",
+    "href": "hu/presentations/concepts.html#introduction",
+    "title": "Concepts and ideas",
+    "section": "Introduction",
+    "text": "Introduction\nIntroduce the problem and its context."
+  },
+  {
+    "objectID": "hu/presentations/concepts.html#key-concepts",
+    "href": "hu/presentations/concepts.html#key-concepts",
+    "title": "Concepts and ideas",
+    "section": "Key concepts",
+    "text": "Key concepts\n\nFirst concept\nSecond concept\nThird concept"
+  },
+  {
+    "objectID": "hu/presentations/concepts.html#conceptual-framework",
+    "href": "hu/presentations/concepts.html#conceptual-framework",
+    "title": "Concepts and ideas",
+    "section": "Conceptual framework",
+    "text": "Conceptual framework\nReplace this slide with a diagram or illustration."
+  },
+  {
+    "objectID": "hu/presentations/concepts.html#further-reading",
+    "href": "hu/presentations/concepts.html#further-reading",
+    "title": "Concepts and ideas",
+    "section": "Further reading",
+    "text": "Further reading\nAdd relevant publications and references.\nBack to resources"
+  },
+  {
+    "objectID": "hu/resources/index.html",
+    "href": "hu/resources/index.html",
+    "title": "Resources",
+    "section": "",
+    "text": "Use this folder for tutorials, project documentation, specifications, publications, presentations, and data resources."
+  },
+  {
+    "objectID": "hu/legal/privacy.html",
+    "href": "hu/legal/privacy.html",
+    "title": "Privacy",
+    "section": "",
+    "text": "Template only — not a privacy policy. Do not publish without review.\nIdentify the data controller, purposes, legal bases, retention periods, hosting, analytics, embedded services, contact details, and applicable individual rights based on the actual website configuration. Do not assume a static Quarto site collects no personal data."
+  },
+  {
+    "objectID": "hu/legal/impressum.html",
+    "href": "hu/legal/impressum.html",
+    "title": "Impressum",
+    "section": "",
+    "text": "Template only — not a completed legal notice. Do not publish without review.\n\n\n\nField\nDetails\n\n\n\n\nResponsible legal entity\n[LEGAL ENTITY NAME]\n\n\nRegistered address\n[STREET, CITY, COUNTRY]\n\n\nRegistration number\n[REGISTRATION NUMBER]\n\n\nContact email\n[EMAIL]\n\n\nAuthorised representative\n[NAME / ROLE]\n\n\n\nAdd any mandatory disclosures required in the relevant jurisdiction."
+  },
+  {
+    "objectID": "hu/sections/partners.html",
+    "href": "hu/sections/partners.html",
+    "title": "Partners",
+    "section": "",
+    "text": "Explain the collaboration model, and describe each partner’s role accurately. Only list organisations that have agreed to be identified.\n\n\nExample partner profile is a placeholder for the structure of individual partner pages. Remove it before publishing."
+  },
+  {
+    "objectID": "hu/sections/partners.html#partners",
+    "href": "hu/sections/partners.html#partners",
+    "title": "Partners",
+    "section": "",
+    "text": "Explain the collaboration model, and describe each partner’s role accurately. Only list organisations that have agreed to be identified.\n\n\nExample partner profile is a placeholder for the structure of individual partner pages. Remove it before publishing."
+  },
+  {
+    "objectID": "hu/sections/about.html",
+    "href": "hu/sections/about.html",
+    "title": "About",
+    "section": "",
+    "text": "Describe the initiative’s purpose, origins, responsible organisation, and governance. Distinguish current capabilities from future ambitions.\n\n\nReplace this text with a clear statement of the project’s mission.\n\n\n\nIdentify the legal entity responsible for the website and link to the impressum."
+  },
+  {
+    "objectID": "hu/sections/about.html#about-project-name",
+    "href": "hu/sections/about.html#about-project-name",
+    "title": "About",
+    "section": "",
+    "text": "Describe the initiative’s purpose, origins, responsible organisation, and governance. Distinguish current capabilities from future ambitions.\n\n\nReplace this text with a clear statement of the project’s mission.\n\n\n\nIdentify the legal entity responsible for the website and link to the impressum."
+  },
+  {
+    "objectID": "hu/index.html#explore-our-project",
+    "href": "hu/index.html#explore-our-project",
+    "title": "PROJECT NAME",
+    "section": "Explore our project",
+    "text": "Explore our project\n\n\n\nHome\n\n\n\nTechnology\n\n\n\nPartners\n\n\n\nAbout"
+  },
+  {
+    "objectID": "hu/index.html#welcome-to-project-name",
+    "href": "hu/index.html#welcome-to-project-name",
+    "title": "PROJECT NAME",
+    "section": "Welcome to PROJECT NAME",
+    "text": "Welcome to PROJECT NAME\nIntroduce your organisation, research project, or observatory module here."
+  },
+  {
+    "objectID": "hu/sections/index.html#explore-our-project",
+    "href": "hu/sections/index.html#explore-our-project",
+    "title": "PROJECT NAME",
+    "section": "Explore our project",
+    "text": "Explore our project\n\n\n\nHome\n\n\n\nTechnology\n\n\n\nPartners\n\n\n\nAbout"
+  },
+  {
+    "objectID": "hu/sections/index.html#welcome-to-project-name",
+    "href": "hu/sections/index.html#welcome-to-project-name",
+    "title": "PROJECT NAME",
+    "section": "Welcome to PROJECT NAME",
+    "text": "Welcome to PROJECT NAME\nIntroduce your organisation, research project, or observatory module here."
+  },
+  {
+    "objectID": "hu/sections/partners/example.html",
+    "href": "hu/sections/partners/example.html",
+    "title": "Example Partner",
+    "section": "",
+    "text": "This is an illustrative structure for an individual partner description. Replace this file with a verified partner profile, or delete it before launch."
+  },
+  {
+    "objectID": "hu/sections/welcome.html",
+    "href": "hu/sections/welcome.html",
+    "title": "Welcome",
+    "section": "",
+    "text": "Introduce your organisation, research project, or observatory module in two or three concise paragraphs. Explain the problem you address, whom you serve, and why your approach matters.\nThis is starter content. Replace it before publishing."
+  },
+  {
+    "objectID": "hu/sections/welcome.html#welcome-to-project-name",
+    "href": "hu/sections/welcome.html#welcome-to-project-name",
+    "title": "Welcome",
+    "section": "",
+    "text": "Introduce your organisation, research project, or observatory module in two or three concise paragraphs. Explain the problem you address, whom you serve, and why your approach matters.\nThis is starter content. Replace it before publishing."
+  },
+  {
+    "objectID": "hu/legal/licensing.html",
+    "href": "hu/legal/licensing.html",
+    "title": "Licensing and attribution",
+    "section": "",
+    "text": "This starter is derived in part from the OPEN-HERIT website source, distributed under GPL-3.0. See the repository’s LICENSE file.\nAdd the licences, copyright owners, attributions, and reuse conditions for original text, illustrations, photographs, logos, and datasets. Do not presume project logos or third-party assets are available for reuse."
+  },
+  {
+    "objectID": "hu/posts/index.html",
+    "href": "hu/posts/index.html",
+    "title": "Updates",
+    "section": "",
+    "text": "Use this folder for news, blog posts, or project updates. This page is not in the default navigation; add it to _quarto.yml when you are ready to publish posts."
+  },
+  {
+    "objectID": "hu/presentations/applications.html#introduction",
+    "href": "hu/presentations/applications.html#introduction",
+    "title": "Applications and examples",
+    "section": "Introduction",
+    "text": "Introduction\nIntroduce the application domain."
+  },
+  {
+    "objectID": "hu/presentations/applications.html#case-study",
+    "href": "hu/presentations/applications.html#case-study",
+    "title": "Applications and examples",
+    "section": "Case study",
+    "text": "Case study\nDescribe a representative use case."
+  },
+  {
+    "objectID": "hu/presentations/applications.html#demonstration",
+    "href": "hu/presentations/applications.html#demonstration",
+    "title": "Applications and examples",
+    "section": "Demonstration",
+    "text": "Demonstration\nReplace this slide with an illustration or demonstration."
+  },
+  {
+    "objectID": "hu/presentations/applications.html#practical-exercise",
+    "href": "hu/presentations/applications.html#practical-exercise",
+    "title": "Applications and examples",
+    "section": "Practical exercise",
+    "text": "Practical exercise\nIntroduce an exercise or discussion question."
+  },
+  {
+    "objectID": "hu/presentations/applications.html#further-resources",
+    "href": "hu/presentations/applications.html#further-resources",
+    "title": "Applications and examples",
+    "section": "Further resources",
+    "text": "Further resources\nAdd relevant documentation and examples.\nBack to resources"
+  },
+  {
+    "objectID": "hu/presentations/index.html#technology-and-resources",
+    "href": "hu/presentations/index.html#technology-and-resources",
+    "title": "PROJECT NAME",
+    "section": "Technology and resources",
+    "text": "Technology and resources\n1. Concepts and ideas\nIntroduce the conceptual and methodological foundations.\n\nPresentation\n\n2. Methods and tools\nIntroduce the technologies, software and workflows.\n\nPresentation\n\n3. Applications and examples\nIntroduce practical applications, case studies and exercises.\n\nPresentation"
+  }
+]

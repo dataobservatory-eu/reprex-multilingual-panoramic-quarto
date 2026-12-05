@@ -1,0 +1,8 @@
+/* Site-specific variables. Change this file when rebranding. */
+:root {
+  --brand-primary: #243746;
+  --brand-accent: #F2C230;
+  --brand-link: #806000;
+  --brand-border: #c5cdd3;
+  --brand-shadow: rgba(36, 55, 70, 0.18);
+}
