@@ -14,9 +14,34 @@ automatically branded SVG illustrations, reusable presentations
 and documentation resources with a unified website publication
 workflow.
 
-**Status:** Internal development, v0.1.1.
+**Status:** Internal development, v0.1.2.
 
 Content, illustrations, logos and legal wording are placeholders.
+
+## Institutional implementation and managed services
+
+The Reprex Multilingual Panoramic Quarto infrastructure is available under the [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0).
+
+Eligible institutions may independently adapt, deploy and maintain their websites.
+
+[Reprex B.V.](https://reprex.nl/) offers professional implementation and managed services for research organisations, cultural institutions, observatories and institutional partnerships.
+
+Our services include:
+
+- Website design and institutional branding.
+- Multilingual implementation and localisation.
+- Scientific citation management and shared bibliographic resources.
+- Integration with open science repositories, research data infrastructures and digital humanities repositories.
+- Integration of knowledge bases, digital collections and discovery portals.
+- Reproducible research documentation, scientific publications and presentations.
+- Persistent identifiers, research metadata and publication workflows.
+- Website deployment and managed hosting.
+- Software maintenance, updates and technical support.
+- Custom software development and data infrastructure integration.
+
+Our approach combines open science, semantic interoperability and reproducible publishing with institutional autonomy, portability and long-term sustainability without unnecessary vendor lock-in.
+
+For commissioned implementations, managed services or commercial licensing, please [contact Reprex](https://reprex.nl/contact/).
 
 ## Features
 
