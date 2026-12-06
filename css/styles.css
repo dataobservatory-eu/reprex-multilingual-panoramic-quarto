@@ -1,4 +1,4 @@
-/* Quarto 2×2 Website Starter.
+/* Reprex Multilingual Panoramic Quarto
  * Copyright (c) 2026 Daniel Antal, (r) Reprex B.V.
  * All rights reserved.
  */
@@ -46,20 +46,21 @@ a:focus-visible, .quarto-grid-item a:focus-visible {
 }
 .quarto-grid-item:hover .card-img-top { filter: brightness(1.05); }
 
-/* Reading and footer */
-body.quarto-layout-custom #quarto-content {
+
+/* Custom presentation page title */
+#title-block-header {
   padding-inline: clamp(1rem, 2.6vw, 3rem);
   box-sizing: border-box;
 }
-
 .presentation-frame {
   display: block;
-  width: 100%;
+  width: calc(100% - 2rem);
   height: 80vh;
   border: 0;
-  margin: 1rem auto;
+  margin: 0 1rem;
 }
 
+/* Reading and footer */
 main.content { min-width: 0; }
 .nav-footer { border-top: 1px solid var(--brand-border); }
 

@@ -4,9 +4,13 @@ format:
   revealjs:
     title-slide: false
     slide-number: false
+    width: "100%"
+    height: "100%"
+    margin: 0
+    center: false
 ---
 
-## Technology and resources {.resource-slide}
+## {.resource-slide}
 
 ### 1. Concepts and ideas
 

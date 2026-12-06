@@ -1,4 +1,3 @@
-
 ---
 title: Technology
 image: technology.svg
