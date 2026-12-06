@@ -3,15 +3,16 @@
 /* Do not edit manually. */
 
 :root {
-  --brand-primary: #243746;
-  --brand-accent: #F2C230;
+  --brand-primary: #0D61A8;
+  --brand-accent: #DEB33C;
   --brand-background: #FFFFFF;
   --brand-foreground: #212529;
-  --brand-link: #806000;
-  --brand-border: #C5CDD3;
-  --brand-shadow: rgba(36, 55, 70, 0.18);
+  --brand-link: #0D61A8;
+  --brand-border: #D6DCE1;
+  --brand-shadow: rgba(13, 97, 168, 0.18);
+  --brand-banner-aspect-ratio: 4 / 1;
   --brand-on-primary: #FFFFFF;
-  --brand-on-accent: #243746;
-  --brand-accent-on-primary: #F2C230;
-  --brand-primary-on-background: #243746;
+  --brand-on-accent: #000000;
+  --brand-accent-on-primary: #FFFFFF;
+  --brand-primary-on-background: #0D61A8;
 }

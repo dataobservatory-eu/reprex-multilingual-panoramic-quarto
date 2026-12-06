@@ -11,7 +11,7 @@
 
 .panoramic-hero {
   width: 100%;
-  height: clamp(220px, 30vw, 440px);
+  aspect-ratio: var(--brand-banner-aspect-ratio, 3 / 1);
   background-color: var(--brand-primary);
   background-image:
     url("../images/hero/banner.png"),
@@ -25,9 +25,13 @@
 /* Landing page content */
 
 .panoramic-content {
-  max-width: 1000px;
+  width: 100%;
   margin: 0 auto;
-  padding: 2rem 1rem;
+  padding: 1.5rem 0 2rem;
+}
+
+.panoramic-intro h2:first-child {
+  margin-top: 0;
 }
 
 .panoramic-content h2 {
@@ -86,7 +90,7 @@
 
 .panoramic-intro {
   width: 100%;
-  margin: 2.5rem 0 1rem;
+  margin: 0 0 2rem;
 }
 
 /* Mobile layout */
@@ -94,10 +98,6 @@
 @media (max-width: 768px) {
   .panoramic-navigation {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .panoramic-hero {
-    height: 220px;
   }
 }
 

@@ -10,6 +10,11 @@
   during individual page rendering.
 - _Open presentations independently_ middle aligned via 
   .embedded-link in `embedded.css`
+- Automatically branded panoramic placeholder banner.
+- Configurable banner aspect ratio in `_brand.yml`,
+  defaulting to 3:1.
+- Support for custom PNG and SVG banner assets without
+  modifying shared layout CSS.
 
 ### Fixed
 
@@ -18,6 +23,12 @@
 - Improved vertical spacing between consecutive panoramic
   navigation groups, independently of Quarto's generated
   HTML section hierarchy.
+- Aligned panoramic banners, introductory content and
+  navigation grids with Quarto's page margins.
+- Improved vertical spacing between banners, introductory
+  content and navigation groups.
+- Removed fixed mobile banner heights in favour of
+  responsive aspect ratios.
   
 ## 0.1.1 — 2026-12-06
 
