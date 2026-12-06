@@ -410,6 +410,90 @@ The banner is cropped responsively using CSS.
 
 Keep important visual elements away from the image edges.
 
+### Reusable SVG icon library
+
+The template includes a shared collection of 33 reusable
+SVG icons for research, cultural heritage, music, data
+infrastructure and institutional websites.
+
+The collection covers four principal areas:
+
+- Navigation and organisation.
+- Technology and data.
+- Cultural collections.
+- Research and knowledge.
+
+The icons are primarily derived from the
+[Lucide icon library](https://lucide.dev/icons/).
+
+#### Directory structure
+
+```text
+images/icons/
+├── LICENSE
+├── README.md
+├── manifest.yml
+├── source/
+└── branded/
+```
+
+The `source/` directory contains neutral SVG assets
+using `currentColor`.
+
+The `branded/` directory contains variants adapted to
+the default institutional colour palette.
+
+Both language versions can use the same illustrations,
+avoiding unnecessary duplication of visual assets.
+
+The [icon catalogue](images/icons/README.md) provides
+visual previews, filenames and suggested applications.
+
+The `manifest.yml` file records the available icons,
+their intended uses and provenance.
+
+#### Using icons
+
+Icons can be used in navigation cards, content pages,
+documentation and Reveal.js presentations.
+
+For example, a panoramic navigation card in a
+language-specific `index.qmd` can use a shared icon:
+
+```markdown
+::: {.panoramic-card}
+[![](../images/icons/branded/database.svg){fig-alt=""}](sections/data.qmd)
+
+[Data](sections/data.qmd)
+:::
+```
+
+The icon library can be extended independently of the
+website layout and navigation configuration.
+
+#### Rebranding
+
+Source SVG assets are retained separately from their
+branded variants to support reproducible recolouring.
+
+Automatic generation of branded SVG variants from
+`_brand.yml` is planned.
+
+Project-specific illustrations and institutional logos
+can be maintained alongside the reusable icon library.
+
+#### Licensing
+
+Third-party icons remain subject to their original
+licences, including the ISC and MIT licences.
+
+The applicable copyright and licence notices are
+retained in [images/icons/LICENSE](images/icons/LICENSE).
+
+The third-party icon licences are independent of the
+copyright and licensing conditions of the website
+starter itself.
+
 ## Presentations and documentation
 
 Each language version includes three placeholder
