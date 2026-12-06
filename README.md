@@ -38,6 +38,8 @@ Content, illustrations, logos and legal wording are placeholders.
 - Single publication directory.
 - Native Quarto documents and CSS.
 - R-assisted configuration and rendering.
+- Dedicated wide layout for embedded web applications.
+- Support for custom SVG favicons and logo-only navigation bars.
 
 No additional JavaScript framework is required.
 
@@ -58,6 +60,7 @@ iconography, editorial content and website layout.
 | `css/panoramic.css` | Panoramic landing page layout |
 | `css/embedded.css` | Embedded application layout |
 | `css/presentation.css` | Reveal.js presentation styling |
+| `css/application.css` | Wide embedded web application layout |
 
 Ordinary website customisation should not require changes
 to the shared layout stylesheets or rendering infrastructure.
@@ -145,6 +148,58 @@ Application-specific dimensions may be required.
 
 Ordinary content pages retain native Quarto title
 alignment and spacing.
+
+### Wide application layout
+
+The template provides a dedicated layout for embedding interactive web applications, discovery portals, digital catalogues, dashboards and faceted search interfaces.
+
+Unlike the embedded presentation layout, which maintains a responsive 16:9 canvas, the application layout uses the available page width and a viewport-relative frame height.
+
+Use the following document metadata for a page located in a language-specific `sections/` directory:
+
+```yaml
+---
+title: Discovery portal
+description: Explore and search our collections.
+icon: search
+image: discovery-portal.svg
+page-layout: full
+toc: false
+format:
+  html:
+    css: ../../css/application.css
+---
+```
+
+Embed the external application using an iframe:
+
+```html
+<iframe
+  class="application-frame"
+  src="https://example.org/application/"
+  title="Discovery portal"
+  loading="lazy">
+</iframe>
+```
+
+The application layout uses:
+
+- 90% of the available page width.
+- The full width of the main content area.
+- A frame height of 85% of the viewport height.
+- Borderless iframe presentation.
+
+The ordinary document title and introductory content remain visible.
+
+Provide an independent link to the application wherever possible:
+
+```markdown
+[Open the application in a separate tab](https://example.org/application/){target="_blank" rel="noopener noreferrer"}
+```
+
+External applications must permit iframe embedding and should be served over HTTPS. Application-specific responsiveness, accessibility and privacy requirements must be reviewed independently.
+
+The stylesheet is applied only to pages that explicitly select the application layout. Ordinary content pages and embedded presentations remain unaffected.
 
 ## Requirements
 
@@ -457,14 +512,56 @@ do not replace comprehensive accessibility testing.
 
 Shared branding assets are located in `images/brand/`.
 
-The native Quarto brand configuration identifies the
-logo assets used in website and presentation layouts.
+The native Quarto `_brand.yml` configuration identifies the logo assets used in website and presentation layouts.
 
-Replace the logo and favicon when creating an independent
-website.
+#### Generated default assets
 
-Institutional logos and favicons are not automatically
-recoloured or regenerated.
+The `update_logo()` function generates a default institutional logo and favicon using the configured institutional colour palette.
+
+| Asset | Purpose |
+|---|---|
+| `logo-source.svg` | Source artwork for automatic branding |
+| `logo-default.svg` | Automatically branded default logo |
+| `favicon-default.png` | Automatically generated default favicon |
+
+The default assets are regenerated during the complete website build.
+
+#### Custom institutional assets
+
+Custom institutional logos and favicons should use independent filenames, for example:
+
+- `images/brand/logo.svg`
+- `images/brand/favicon.svg`
+
+These assets are not overwritten or recoloured by the default logo generator.
+
+SVG logos are recommended for resolution-independent rendering.
+
+#### Navbar branding
+
+The navigation bar can display a textual project title, an institutional logo, or both.
+
+To replace the visible navigation title with a custom institutional logo, configure the existing `website` section of `_quarto.yml`:
+
+```yaml
+website:
+  title: PROJECT NAME
+  favicon: images/brand/favicon.svg
+  navbar:
+    logo: images/brand/logo.svg
+    logo-alt: Project name
+    title: false
+```
+
+Preserve any existing navigation and footer configuration.
+
+The website title remains available for document metadata, while the visible navigation title is replaced by the logo.
+
+The shared stylesheet defines a 48 × 48 pixel navbar logo area and preserves the original image proportions.
+
+For navigation bars using a dark institutional background, an inverse logo with light foreground elements may provide better contrast. The favicon and navbar logo can use different artwork.
+
+Custom logos and favicons are shared across all language versions.
 
 ### Brand metadata
 
@@ -962,6 +1059,18 @@ verified legal documents.
 - No additional JavaScript framework is required.
 - Site owners must verify external links, rights to assets,
   accessibility and privacy disclosures.
+  
+## Reference implementations
+
+The template is being validated through independent institutional website implementations.
+
+| Website | Application | Status |
+|---|---|---|
+| [HUNDb](https://hundb.hu/en/) | Hungarian Music Dataspace | First public deployment |
+
+HUNDb demonstrates multilingual publication, custom institutional branding, embedded discovery applications, knowledge base integration and shared bibliographic resources.
+
+Experience from institutional implementations informs the continued development of the reusable template.
 
 ## Related projects
 

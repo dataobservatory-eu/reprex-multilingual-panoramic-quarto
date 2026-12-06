@@ -1,5 +1,13 @@
 ## 0.1.2 — 2026-12-06
 
+### Reference implementations
+
+- First public deployment of the 
+  [Hungarian Music Dataspace (HUNDb)](https://hundb.hu/en/), 
+  demonstrating the multilingual website architecture, custom
+  institutional branding, SVG logos and favicons, shared
+  bibliographies and embedded discovery applications.
+
 ### Added
 
 - Introduced `render_page()` for incremental rendering of
@@ -15,6 +23,10 @@
   defaulting to 3:1.
 - Support for custom PNG and SVG banner assets without
   modifying shared layout CSS.
+- Dedicated `css/application.css` stylesheet for wide embedded 
+  web applications, discovery portals, catalogues and dashboards.
+- Full-width application frames with viewport-relative height, 
+  independently of the embedded presentation layout.
 
 ### Fixed
 
@@ -33,6 +45,8 @@
   including active languages, language-specific Quarto profiles,
   configured branding assets, translated navigation labels,
   local navigation destinations and legal pages.
+- Explicit 48-pixel navbar logo dimensions with preserved image proportions,
+  improving the display of custom SVG logos.
   
 ## 0.1.1 — 2026-12-06
 
