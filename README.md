@@ -56,6 +56,60 @@ the cards are arranged in two columns.
 The panoramic layout is a visual landing page, not a
 catalogue or search application.
 
+### Embedded presentation layout
+
+The template supports titleless embedded presentation
+pages that retain the website navigation bar while
+maximising the space available for presentation content.
+
+The Technology section demonstrates this layout.
+
+Use the following document metadata:
+
+```yaml
+---
+title: Technology
+image: technology.svg
+description: Methods, tools, documentation, and resources
+page-layout: custom
+title-block: false
+format:
+  html:
+    css: ../../css/embedded.css
+---
+```
+
+Embed the presentation index using an iframe:
+
+```html
+<iframe
+  src="../presentations/index.html"
+  title="Technology and learning resources"
+  class="presentation-frame"
+  allowfullscreen>
+</iframe>
+```
+
+The title and description are retained as document
+metadata, but the visible title block is suppressed.
+
+The shared `css/embedded.css` stylesheet controls
+the embedded presentation layout.
+
+Presentations use a standard 16:9 aspect ratio,
+with a default canvas of 1600 × 900 pixels.
+
+The presentation index provides navigation between
+the individual presentations without leaving the
+website section.
+
+Presentations can also be opened independently
+of the surrounding website.
+
+The embedded layout can be adapted for dashboards,
+discovery portals and other web applications.
+Application-specific dimensions may be required.
+
 ## Requirements
 
 - [Quarto](https://quarto.org/)

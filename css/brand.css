@@ -10,4 +10,8 @@
   --brand-link: #806000;
   --brand-border: #C5CDD3;
   --brand-shadow: rgba(36, 55, 70, 0.18);
+  --brand-on-primary: #FFFFFF;
+  --brand-on-accent: #243746;
+  --brand-accent-on-primary: #F2C230;
+  --brand-primary-on-background: #243746;
 }
