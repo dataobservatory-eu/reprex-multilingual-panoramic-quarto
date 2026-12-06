@@ -17,8 +17,12 @@
   text-align: left;
   font-size: 16px;
   line-height: 1.5;
-  padding: 1rem 2rem;
+  padding: 0 2rem;
   box-sizing: border-box;
+}
+
+.reveal .resource-slide h3:first-of-type {
+  margin-top: 0;
 }
 
 /* Resource index typography */

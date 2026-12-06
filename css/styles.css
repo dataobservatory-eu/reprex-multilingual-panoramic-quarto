@@ -46,16 +46,18 @@ a:focus-visible, .quarto-grid-item a:focus-visible {
 }
 .quarto-grid-item:hover .card-img-top { filter: brightness(1.05); }
 
-
 /* Custom presentation page title */
 #title-block-header {
   padding-inline: clamp(1rem, 2.6vw, 3rem);
+  margin-bottom: 0;
   box-sizing: border-box;
 }
+
 .presentation-frame {
   display: block;
   width: calc(100% - 2rem);
-  height: 80vh;
+  height: 60vh;
+  min-height: 460px;
   border: 0;
   margin: 0 1rem;
 }
