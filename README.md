@@ -15,7 +15,7 @@ automatically branded SVG illustrations, reusable presentations
 and documentation resources with a unified website publication
 workflow.
 
-**Status:** Internal development, v0.1.2.
+**Status:** First noncommercial license, v0.1.2.
 
 Content, illustrations, logos and legal wording are placeholders.
 
