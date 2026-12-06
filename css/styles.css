@@ -15,6 +15,13 @@
   font-weight: 800;
 }
 
+.navbar .navbar-logo {
+  width: 48px;
+  height: 48px;
+  max-height: 48px;
+  object-fit: contain;
+}
+
 .navbar .navbar-brand,
 .navbar .nav-link {
   color: var(--brand-on-primary) !important;
