@@ -47,6 +47,19 @@ a:focus-visible, .quarto-grid-item a:focus-visible {
 .quarto-grid-item:hover .card-img-top { filter: brightness(1.05); }
 
 /* Reading and footer */
+body.quarto-layout-custom #quarto-content {
+  padding-inline: clamp(1rem, 2.6vw, 3rem);
+  box-sizing: border-box;
+}
+
+.presentation-frame {
+  display: block;
+  width: 100%;
+  height: 80vh;
+  border: 0;
+  margin: 1rem auto;
+}
+
 main.content { min-width: 0; }
 .nav-footer { border-top: 1px solid var(--brand-border); }
 

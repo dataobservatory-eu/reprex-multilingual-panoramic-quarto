@@ -1,0 +1,45 @@
+meta:
+  name:
+    full: PROJECT NAME
+    short: PROJECT ACRONYM
+
+  description: |
+    A short description of the project.
+
+  keywords:
+    - keyword one
+    - keyword two
+    - keyword three
+
+  link:
+    home: https://example.org
+    github: https://github.com/ORGANISATION/REPOSITORY
+
+color:
+  palette:
+    institutional: "#243746"
+    accent: "#F2C230"
+    link: "#806000"
+    border: "#C5CDD3"
+    white: "#FFFFFF"
+    charcoal: "#212529"
+
+  primary: institutional
+  secondary: accent
+  foreground: charcoal
+  background: white
+
+logo:
+  small: images/brand/favicon.png
+  medium: images/brand/logo.svg
+  large: images/brand/logo.svg
+
+typography:
+  fonts:
+    - family: Source Sans Pro
+      source: google
+
+  base: Source Sans Pro
+  headings: Source Sans Pro
+  link:
+    color: link

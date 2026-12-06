@@ -10,7 +10,7 @@ title-block: false
 <iframe
   src="../presentations/index.html"
   title="Technology and learning resources"
-  style="display:block; width:95%; height:80vh; border:0; margin:auto;"
+  class="presentation-frame"
   allowfullscreen>
 </iframe>
 

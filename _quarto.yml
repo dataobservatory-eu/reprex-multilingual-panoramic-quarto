@@ -6,7 +6,6 @@ website:
   title: PROJECT NAME
   description: Project description
   site-url: https://example.org
-  favicon: images/brand/favicon.png
   open-graph: true
   search: true
   navbar:
