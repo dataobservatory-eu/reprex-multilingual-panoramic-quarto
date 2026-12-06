@@ -31,6 +31,9 @@ update_icons()
 source(here::here("R", "update_page_icons.R"))
 update_page_icons()
 
+source(here::here("R", "update_banner.R"))
+update_banner()
+
 # Generate language-specific Quarto profiles.
 source(here::here("R", "update_quarto.R"))
 update_quarto()
