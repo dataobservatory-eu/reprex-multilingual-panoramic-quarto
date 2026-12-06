@@ -15,6 +15,9 @@
 
 - Corrected the obsolete Hungarian Data homepage
   illustration reference [1](https://github.com/dataobservatory-eu/reprex-multilingual-panoramic-quarto/issues/1).
+- Improved vertical spacing between consecutive panoramic
+  navigation groups, independently of Quarto's generated
+  HTML section hierarchy.
   
 ## 0.1.1 — 2026-12-06
 
