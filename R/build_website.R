@@ -10,9 +10,6 @@ if (!file.exists(here::here("languages.yml"))) {
   )
 }
 
-source(here::here("R", "create_languages.R"))
-create_languages()
-
 source(here::here("R", "update_language_paths.R"))
 update_language_paths()
 

@@ -2,7 +2,7 @@
 title: Adatok
 description: A projekt adatai és adatállományai
 icon: database
-image: data-hu.svg
+image: data.svg
 ---
 
 A projekt adatainak, adatállományainak és
