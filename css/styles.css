@@ -5,7 +5,6 @@
 /* Branding variables are defined separately in css/brand.css. */
 
 /* Navigation */
-/* Navigation */
 
 .navbar {
   min-height: 72px;
@@ -29,6 +28,16 @@
 .navbar .nav-link:hover,
 .navbar .navbar-brand:hover {
   color: var(--brand-accent-on-primary) !important;
+}
+
+/* Navigation search icon */
+
+.navbar #quarto-search {
+  color: var(--brand-on-primary) !important;
+}
+
+.navbar #quarto-search svg {
+  color: var(--brand-on-primary) !important;
 }
 
 /* Content */

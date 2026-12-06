@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="256" height="256"
+     viewBox="0 0 64 64"
+     role="img"
+     aria-label="Default project logo">
+
+  <rect width="64" height="64" rx="6"
+        fill="#0D61A8"/>
+
+  <rect x="10" y="10" width="44" height="44" rx="4"
+        fill="none"
+        stroke="#DEB33C"
+        stroke-width="3"/>
+
+  <path d="M19 32L32 20L45 32V45H19Z"
+        fill="none"
+        stroke="#DEB33C"
+        stroke-width="3"
+        stroke-linejoin="round"/>
+
+</svg>

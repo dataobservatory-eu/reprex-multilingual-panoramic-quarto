@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-label="Generic placeholder project logo">
-  <rect width="640" height="360" rx="18" fill="#243746"/>
-  <rect x="220" y="72" width="200" height="200" rx="24" fill="none" stroke="#F2C230" stroke-width="12"/>
-  <path d="M260 185L320 122L380 185V230H260Z" fill="none" stroke="#F2C230" stroke-width="12" stroke-linejoin="round"/>
-  <text x="320" y="323" fill="#FFFFFF" font-size="24" text-anchor="middle" font-family="Arial,sans-serif">REPLACE WITH YOUR LOGO</text>
-</svg>

@@ -21,7 +21,11 @@ unlink(
 
 # Generate branding CSS.
 source(here::here("R", "update_brand.R"))
-update_brand()
+brand_variables <- update_brand()
+
+# Generate default logo and favicon.
+source(here::here("R", "update_logo.R"))
+update_logo(variables = brand_variables)
 
 # Generate the branded SVG icon library.
 source(here::here("R", "update_icons.R"))
@@ -31,8 +35,9 @@ update_icons()
 source(here::here("R", "update_page_icons.R"))
 update_page_icons()
 
+# Generate the branded placeholder banner.
 source(here::here("R", "update_banner.R"))
-update_banner()
+update_banner(variables = brand_variables)
 
 # Generate language-specific Quarto profiles.
 source(here::here("R", "update_quarto.R"))
@@ -43,3 +48,6 @@ source(here::here("R", "render_site.R"))
 render_site()
 
 browseURL(here::here("_site", "index.html"))
+
+source(here::here("R", "render_page.R"))
+render_page("en/index.qmd")

@@ -30,9 +30,9 @@ color:
   background: white
 
 logo:
-  small: images/brand/favicon.png
-  medium: images/brand/logo.svg
-  large: images/brand/logo.svg
+  small: images/brand/favicon-default.png
+  medium: images/brand/logo-default.svg
+  large: images/brand/logo-default.svg
 
 typography:
   fonts:
@@ -43,3 +43,8 @@ typography:
   headings: Source Sans Pro
   link:
     color: link
+
+defaults:
+  bootstrap:
+    defaults:
+      banner-aspect-ratio: "4 / 1"
