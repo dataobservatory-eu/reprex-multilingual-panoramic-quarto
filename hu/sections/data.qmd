@@ -1,7 +1,8 @@
 ---
 title: Adatok
 description: A projekt adatai és adatállományai
-image: data.svg
+icon: database
+image: data-hu.svg
 ---
 
 A projekt adatainak, adatállományainak és
