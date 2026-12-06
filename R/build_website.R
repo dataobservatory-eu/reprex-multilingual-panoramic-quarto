@@ -2,8 +2,6 @@ source(here::here("R", "configure_languages.R"))
 
 # Initialise language configuration only if missing.
 if (!file.exists(here::here("languages.yml"))) {
-  source(here::here("R", "configure_languages.R"))
-
   configure_languages(
     languages = c("hu", "en"),
     default = "hu"
@@ -13,7 +11,7 @@ if (!file.exists(here::here("languages.yml"))) {
 source(here::here("R", "update_language_paths.R"))
 update_language_paths()
 
-# For unsuccessful attempts
+# Remove temporary build files.
 unlink(
   here::here("_build"),
   recursive = TRUE
@@ -48,6 +46,3 @@ source(here::here("R", "render_site.R"))
 render_site()
 
 browseURL(here::here("_site", "index.html"))
-
-source(here::here("R", "render_page.R"))
-render_page("en/index.qmd")

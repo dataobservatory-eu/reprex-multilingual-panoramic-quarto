@@ -29,6 +29,10 @@
   content and navigation groups.
 - Removed fixed mobile banner heights in favour of
   responsive aspect ratios.
+- Updated `check_site.R` for multilingual website validation,
+  including active languages, language-specific Quarto profiles,
+  configured branding assets, translated navigation labels,
+  local navigation destinations and legal pages.
   
 ## 0.1.1 — 2026-12-06
 
