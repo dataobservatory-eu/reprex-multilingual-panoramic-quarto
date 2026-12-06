@@ -4,6 +4,9 @@ image: technology.svg
 description: Methods, tools, documentation, and resources
 page-layout: custom
 title-block: false
+format:
+  html:
+    css: ../../css/embedded.css
 ---
 
 <iframe
