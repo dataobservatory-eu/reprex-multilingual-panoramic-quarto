@@ -1,7 +1,125 @@
-# Changelog
 
-All notable changes to Reprex Multilingual Panoramic Quarto
-are documented in this file.
+## 0.1.1 — 2026-12-06
+
+Configuration-driven institutional branding and reusable
+visual assets.
+
+This release separates institutional visual identity,
+language-independent iconography, multilingual editorial
+content and website layout.
+
+### Added
+
+#### Institutional branding
+
+- Native Quarto branding configuration in `_brand.yml`.
+- Configurable institutional colour palette.
+- Shared typography and logo configuration.
+- Native Quarto logo and favicon integration.
+- Automatic generation of `css/brand.css` from `_brand.yml`.
+- Contrast-aware foreground colours for selected interface
+  elements.
+- Support for light and dark institutional primary colours.
+
+#### Reusable SVG icon library
+
+- Shared library of 33 reusable SVG icons.
+- Separate neutral source assets and branded variants.
+- Icon catalogue, provenance manifest and third-party
+  licence notices.
+- Automatic generation of branded SVG illustrations.
+- Support for additional custom SVG source icons.
+- Configurable icon dimensions, padding and corner radius.
+- Language-independent iconography with localised
+  navigation labels.
+
+#### Page-specific illustrations
+
+- Optional `icon` property in Quarto document metadata.
+- Automatic generation of page-specific illustrations
+  using the existing `image` property.
+- Support for language-specific destination filenames.
+- Preservation of custom illustrations on pages without
+  an icon assignment.
+- Validation of icon identifiers and SVG destinations.
+- Temporary output directories for testing asset generation.
+
+#### Embedded presentations
+
+- Dedicated stylesheet for embedded applications and
+  presentations.
+- Titleless Technology section with embedded Reveal.js
+  presentation navigation.
+- Responsive 16:9 presentation canvas.
+- Independent access to presentations.
+- Brand-aware presentation headings and resource links.
+
+#### R infrastructure
+
+- `update_brand.R` for generating branding CSS.
+- `update_icons.R` for generating branded SVG assets.
+- `update_page_icons.R` for placing page illustrations.
+- Integration of branding and illustration generation
+  into the website build workflow.
+
+### Changed
+
+- Institutional colours are maintained in `_brand.yml`
+  rather than edited directly in `css/brand.css`.
+- Navigation illustrations use language-independent
+  source icons.
+- Translated navigation labels remain separate from
+  SVG illustrations.
+- Branding, shared website styling, panoramic layouts,
+  embedded layouts and presentation styling have
+  distinct responsibilities.
+- Existing language configuration is preserved during
+  routine website builds.
+
+### Fixed
+
+- Incorrect horizontal alignment of ordinary page titles
+  and descriptions.
+- Conflicting presentation frame dimensions in shared
+  and specialised stylesheets.
+- Repeated language configuration errors during
+  subsequent website builds.
+- Inconsistent Hungarian Data illustration naming.
+- Incorrect indentation in software citation metadata.
+
+### Validation
+
+The following functionality was tested locally during
+development:
+
+- Native Quarto branding.
+- Alternative institutional colour assignments.
+- Generation of all 33 branded SVG icons.
+- Generation of English and Hungarian page illustrations.
+- Language-specific illustration destinations.
+- Preservation of pages without icon assignments.
+- Multilingual website rendering.
+- Panoramic navigation illustrations.
+- Embedded presentation layout.
+- Ordinary section-page title alignment.
+
+### Known limitations
+
+- Institutional logos, favicons and panoramic banners
+  are not automatically regenerated.
+- Automatic SVG recolouring requires compatible
+  source assets using `currentColor`.
+- Homepage navigation cards remain manually maintained.
+- Content translation is not automated.
+- Language switching links to the corresponding
+  language homepage.
+- Brand metadata is not automatically synchronised
+  with all website metadata.
+- Comprehensive accessibility, mobile and cross-browser
+  validation remains outstanding.
+- Bootstrap and file-validation scripts require further
+  synchronisation with the multilingual architecture.
+
 
 ## 0.1.0 — 2026-12-05
 
@@ -101,3 +219,6 @@ Copyright © 2026 Daniel Antal. All rights reserved.
 
 The template has not yet been made available under an
 open-source licence.
+
+Third-party icons remain subject to their respective
+licences.

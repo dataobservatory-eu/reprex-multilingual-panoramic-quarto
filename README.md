@@ -1,3 +1,4 @@
+
 # Reprex Multilingual Panoramic Quarto
 
 [![REPREX](https://img.shields.io/badge/technology-reprex-4EC0E4.svg)](https://reprex.nl/)
@@ -8,11 +9,12 @@ initiatives, cultural institutions, observatories, partnerships
 and organisational websites.
 
 The template combines a responsive panoramic landing page,
-configurable multilingual navigation, shared visual identity,
-reusable presentations and documentation resources with a
-unified website publication workflow.
+configurable multilingual navigation, native Quarto branding,
+automatically branded SVG illustrations, reusable presentations
+and documentation resources with a unified website publication
+workflow.
 
-**Status:** Internal development, preparing v0.1.0.
+**Status:** Internal development, v0.1.1.
 
 Content, illustrations, logos and legal wording are placeholders.
 
@@ -25,14 +27,40 @@ Content, illustrations, logos and legal wording are placeholders.
 - Language selector integrated into the navigation bar.
 - Internal and external navigation destinations.
 - Configurable link targets.
-- Shared branding, illustrations and visual assets.
+- Native Quarto institutional branding.
+- Automatically generated branding CSS.
+- Shared library of 33 reusable SVG icons.
+- Automatic generation of branded navigation illustrations.
+- Language-independent iconography.
 - Language-specific content and presentations.
+- Embedded presentation and application layouts.
 - Combined website search index and sitemap.
 - Single publication directory.
 - Native Quarto documents and CSS.
 - R-assisted configuration and rendering.
 
 No additional JavaScript framework is required.
+
+## Design principles
+
+The template separates institutional visual identity,
+iconography, editorial content and website layout.
+
+| Component | Responsibility |
+|---|---|
+| `_brand.yml` | Institutional visual identity |
+| `languages.yml` | Language configuration and translated labels |
+| `navigation.yml` | Navigation destinations and structure |
+| `images/icons/source/` | Language-independent iconography |
+| Language-specific QMD documents | Editorial content and translations |
+| `css/brand.css` | Generated branding variables |
+| `css/styles.css` | Shared website styling |
+| `css/panoramic.css` | Panoramic landing page layout |
+| `css/embedded.css` | Embedded application layout |
+| `css/presentation.css` | Reveal.js presentation styling |
+
+Ordinary website customisation should not require changes
+to the shared layout stylesheets or rendering infrastructure.
 
 ## Panoramic landing page
 
@@ -53,6 +81,9 @@ cards automatically wrap into new rows.
 The desktop layout uses four columns. On smaller screens,
 the cards are arranged in two columns.
 
+Multiple navigation card groups can be introduced,
+separated by headings and explanatory text.
+
 The panoramic layout is a visual landing page, not a
 catalogue or search application.
 
@@ -69,6 +100,7 @@ Use the following document metadata:
 ```yaml
 ---
 title: Technology
+icon: cpu
 image: technology.svg
 description: Methods, tools, documentation, and resources
 page-layout: custom
@@ -91,13 +123,14 @@ Embed the presentation index using an iframe:
 ```
 
 The title and description are retained as document
-metadata, but the visible title block is suppressed.
+metadata, while the visible title block is suppressed
+by `css/embedded.css`.
 
-The shared `css/embedded.css` stylesheet controls
-the embedded presentation layout.
+The embedded presentation frame maintains a responsive
+16:9 aspect ratio.
 
-Presentations use a standard 16:9 aspect ratio,
-with a default canvas of 1600 × 900 pixels.
+Individual presentations use a default canvas of
+1600 × 900 pixels.
 
 The presentation index provides navigation between
 the individual presentations without leaving the
@@ -110,6 +143,9 @@ The embedded layout can be adapted for dashboards,
 discovery portals and other web applications.
 Application-specific dimensions may be required.
 
+Ordinary content pages retain native Quarto title
+alignment and spacing.
+
 ## Requirements
 
 - [Quarto](https://quarto.org/)
@@ -117,8 +153,8 @@ Application-specific dimensions may be required.
 - An editor supporting Quarto documents, such as RStudio
   or Visual Studio Code.
 
-The multilingual configuration and rendering workflow
-requires the following R packages:
+The multilingual configuration, asset generation and
+rendering workflow requires the following R packages:
 
 ```r
 install.packages(c(
@@ -141,19 +177,15 @@ open the RStudio project or navigate to the repository root.
 The example website is configured with Hungarian and English
 language versions, with Hungarian as the default language.
 
-Generate the language-specific Quarto configurations:
+To generate the branding assets, update the language-specific
+Quarto configurations and render the complete website, run:
 
 ```r
-source(here::here("R", "update_quarto.R"))
-update_quarto()
+source(here::here("R", "build_website.R"))
 ```
 
-Render and assemble the complete multilingual website:
-
-```r
-source(here::here("R", "render_site.R"))
-render_site()
-```
+The build script preserves an existing `languages.yml`
+configuration.
 
 The completed website is published locally in `_site/`.
 
@@ -167,9 +199,20 @@ Open `_site/index.html` to access the default language version.
 ├── bib/
 ├── csl/
 ├── css/
+│   ├── brand.css
+│   ├── styles.css
+│   ├── panoramic.css
+│   ├── embedded.css
+│   └── presentation.css
 ├── images/
 │   ├── brand/
-│   └── hero/
+│   ├── hero/
+│   └── icons/
+│       ├── source/
+│       ├── branded/
+│       ├── manifest.yml
+│       ├── README.md
+│       └── LICENSE
 ├── layouts/
 ├── en/
 │   ├── includes/
@@ -187,12 +230,18 @@ Open `_site/index.html` to access the default language version.
 │   ├── resources/
 │   ├── sections/
 │   └── index.qmd
+├── _brand.yml
 ├── _quarto.yml
 ├── _quarto-en.yml
 ├── _quarto-hu.yml
 ├── languages.yml
 ├── navigation.yml
-└── index.qmd
+├── index.qmd
+├── CITATION.cff
+├── codemeta.json
+├── CHANGELOG.md
+├── LICENSE
+└── README.md
 ```
 
 Language directories contain independently editable content.
@@ -202,18 +251,20 @@ and build infrastructure are shared across languages.
 
 ## Configuration
 
-The website separates global configuration, language
-configuration and navigation structure.
+The website separates global configuration, institutional
+branding, language configuration and navigation structure.
 
 | File | Purpose |
 |---|---|
 | `_quarto.yml` | Shared Quarto configuration and website metadata |
+| `_brand.yml` | Institutional colours, typography and visual identity |
 | `languages.yml` | Active languages, default language and translated labels |
 | `navigation.yml` | Navigation destinations and display preferences |
 | `_quarto-<language>.yml` | Generated language-specific Quarto profile |
-| `css/brand.css` | Project-specific visual identity |
-| `css/styles.css` | Shared layout and accessibility rules |
+| `css/brand.css` | Generated branding variables |
+| `css/styles.css` | Shared website styling and accessibility rules |
 | `css/panoramic.css` | Panoramic homepage layout |
+| `css/embedded.css` | Embedded application layout |
 | `css/presentation.css` | Presentation-specific styling |
 
 The language-specific Quarto profiles are generated from
@@ -340,46 +391,91 @@ To add another internal section:
 
 1. Create the corresponding `.qmd` document in each
    active language directory.
-2. Add the navigation illustrations, if required.
+2. Assign a reusable icon or provide a custom illustration.
 3. Add the destination to `navigation.yml`.
 4. Add its translated labels to `languages.yml`.
 5. Add the homepage card to each language's `index.qmd`,
    if required.
-6. Regenerate the Quarto profiles and render the website.
+6. Regenerate the branding assets and Quarto profiles.
+7. Render the website.
 
 The panoramic layout does not require CSS modifications
 when additional cards are introduced.
 
 **Current limitation:** Navbar generation is configuration-driven.
 Homepage navigation cards are still maintained manually.
-Automatic card generation from the `card` and `image`
-properties is planned.
+The `card` and `image` properties in `navigation.yml` are
+reserved for possible future card generation.
 
 ## Branding and visual identity
 
-Project-specific colours are defined separately from
-the shared layout rules in `css/brand.css`.
+Institutional visual identity is defined in the native
+Quarto `_brand.yml` configuration file.
+
+The configuration supports institutional colours,
+typography, logo paths and descriptive brand metadata.
 
 The default visual identity uses:
 
-| Variable | Default |
+| Palette entry | Default |
 |---|---|
-| Primary colour | `#243746` |
+| Institutional colour | `#243746` |
 | Accent colour | `#F2C230` |
 | Link colour | `#806000` |
-| Border colour | `#c5cdd3` |
+| Border colour | `#C5CDD3` |
+| Background colour | `#FFFFFF` |
+| Foreground colour | `#212529` |
+
+The default typeface is Source Sans Pro.
+
+The institutional palette can be customised without
+editing the shared layout stylesheets.
+
+### Generating branding CSS
+
+The `update_brand()` function reads `_brand.yml` and
+generates `css/brand.css`.
+
+```r
+source(here::here("R", "update_brand.R"))
+update_brand()
+```
+
+The generated stylesheet includes institutional colours
+and contrast-aware foreground colours for selected
+interface elements.
+
+Do not edit `css/brand.css` manually.
+
+The branding generator supports six-digit hexadecimal
+colours and direct references to named palette entries.
+
+The contrast calculations assist accessible styling but
+do not replace comprehensive accessibility testing.
+
+### Institutional logos and favicons
 
 Shared branding assets are located in `images/brand/`.
+
+The native Quarto brand configuration identifies the
+logo assets used in website and presentation layouts.
 
 Replace the logo and favicon when creating an independent
 website.
 
-Navigation illustrations are stored in the corresponding
-language-specific `sections/` directories.
+Institutional logos and favicons are not automatically
+recoloured or regenerated.
 
-The placeholder SVG illustrations contain static colour
-values. Changing the CSS variables does not automatically
-recolour these assets.
+### Brand metadata
+
+The brand configuration can contain institutional names,
+descriptions, keywords and website links.
+
+Website publication metadata is maintained separately
+in `_quarto.yml`.
+
+Automatic synchronisation of these metadata sources is
+not yet implemented.
 
 ### Panoramic banner
 
@@ -409,6 +505,9 @@ rsvg::rsvg_png(
 The banner is cropped responsively using CSS.
 
 Keep important visual elements away from the image edges.
+
+Banner generation is independent of the automatic
+branding and icon-generation workflow.
 
 ### Reusable SVG icon library
 
@@ -440,11 +539,8 @@ images/icons/
 The `source/` directory contains neutral SVG assets
 using `currentColor`.
 
-The `branded/` directory contains variants adapted to
-the default institutional colour palette.
-
-Both language versions can use the same illustrations,
-avoiding unnecessary duplication of visual assets.
+The `branded/` directory contains automatically generated
+variants adapted to the institutional colour palette.
 
 The [icon catalogue](images/icons/README.md) provides
 visual previews, filenames and suggested applications.
@@ -452,35 +548,193 @@ visual previews, filenames and suggested applications.
 The `manifest.yml` file records the available icons,
 their intended uses and provenance.
 
-#### Using icons
+#### Generating branded icons
 
-Icons can be used in navigation cards, content pages,
-documentation and Reveal.js presentations.
+The `update_icons()` function reads the source SVG
+library and institutional branding configuration.
 
-For example, a panoramic navigation card in a
-language-specific `index.qmd` can use a shared icon:
+```r
+source(here::here("R", "update_icons.R"))
+update_icons()
+```
+
+The generator:
+
+- Reads the SVG source files.
+- Resolves institutional primary and secondary colours.
+- Replaces supported `currentColor` attributes.
+- Adds an institutional background.
+- Applies configurable padding and rounded corners.
+- Writes branded SVG files.
+
+The default output dimensions are 160 × 160 pixels.
+
+The source assets remain unchanged.
+
+Generated icons are written to `images/icons/branded/`.
+
+The generator scans the source directory, allowing
+additional compatible SVG icons to be introduced.
+
+#### Assigning icons to pages
+
+A section page can select an icon using its YAML metadata.
+
+For example:
+
+```yaml
+---
+title: Data
+description: Project data and datasets
+icon: database
+image: data.svg
+---
+```
+
+The `icon` property identifies a source icon without
+its filename extension.
+
+The `image` property identifies the destination
+illustration relative to the section page.
+
+Run:
+
+```r
+source(here::here("R", "update_page_icons.R"))
+update_page_icons()
+```
+
+The function reads the metadata of section pages in
+all active language directories.
+
+It copies the selected branded icon to the corresponding
+page illustration destination.
+
+For example:
+
+```text
+images/icons/branded/database.svg
+en/sections/data.svg
+hu/sections/data.svg
+```
+
+The presence of an `icon` property explicitly authorises
+regeneration and replacement of the corresponding SVG.
+
+Pages without an `icon` property are skipped.
+
+The destination must be a local SVG filename.
+
+#### Example icon assignments
+
+| Section | Icon identifier |
+|---|---|
+| Welcome | `house` |
+| Technology | `cpu` |
+| Partners | `handshake` |
+| About | `info` |
+| Data | `database` |
+| Library | `library` |
+| Office | `building` |
+| Knowledge base | `network` |
+| Query service | `terminal` |
+| Discovery portal | `search` |
+| Music | `music-note` |
+| Audiovisual | `film` |
+| Publications | `book-open` |
+| Visual art | `image` |
+| Documentation | `file-text` |
+| Rights and data | `scale` |
+
+#### Multilingual navigation illustrations
+
+Icons are language-independent.
+
+Translated navigation labels are maintained separately
+from the SVG illustrations.
+
+For example, the English homepage can contain:
 
 ```markdown
 ::: {.panoramic-card}
-[![](../images/icons/branded/database.svg){fig-alt=""}](sections/data.qmd)
+[![](sections/data.svg){fig-alt=""}](sections/data.qmd)
 
 [Data](sections/data.qmd)
 :::
 ```
 
-The icon library can be extended independently of the
-website layout and navigation configuration.
+The Hungarian homepage can contain:
 
-#### Rebranding
+```markdown
+::: {.panoramic-card}
+[![](sections/data.svg){fig-alt=""}](sections/data.qmd)
 
-Source SVG assets are retained separately from their
-branded variants to support reproducible recolouring.
+[Adatok](sections/data.qmd)
+:::
+```
 
-Automatic generation of branded SVG variants from
-`_brand.yml` is planned.
+Both pages use the same icon and institutional colours.
 
-Project-specific illustrations and institutional logos
-can be maintained alongside the reusable icon library.
+The localised labels remain editable as ordinary
+Markdown text.
+
+Language-specific SVG source assets are unnecessary
+for ordinary navigation cards.
+
+#### Custom illustrations
+
+Custom illustrations can be maintained independently
+of the reusable icon library.
+
+| Illustration type | Automatic branding |
+|---|---|
+| Standard source SVG icon | Yes |
+| Compatible custom SVG in the source library | Yes |
+| Independent SVG without an icon assignment | No |
+| PNG, JPEG or WebP illustration | No |
+| Institutional logo or favicon | No |
+
+To preserve a custom illustration, omit the `icon`
+property from the page metadata.
+
+For example:
+
+```yaml
+image: collection.jpg
+```
+
+To introduce a reusable custom icon, add a compatible
+SVG to `images/icons/source/` and assign its identifier
+in the relevant page metadata.
+
+Custom source icons should use `currentColor` for
+recolourable elements and should not contain a fixed
+institutional background.
+
+Update the icon catalogue, provenance manifest and
+licence notices when introducing additional assets.
+
+#### Testing alternative branding
+
+The asset-generation functions support temporary
+output directories.
+
+```r
+update_icons(
+  output_dir = here::here("tmpicons")
+)
+
+update_page_icons(
+  icon_dir = here::here("tmpicons"),
+  output_dir = here::here("tmpicons", "pages")
+)
+```
+
+This allows alternative institutional colours and
+page illustrations to be inspected without replacing
+the production assets.
+
+The temporary directory can be removed after testing.
 
 #### Licensing
 
@@ -509,6 +763,9 @@ applications of a project.
 
 Presentation styling is shared across languages.
 
+The presentation index can be embedded within a website
+section using the dedicated embedded layout.
+
 The optional `resources/` directories can be used for
 tutorials, specifications, publications and supporting
 documentation.
@@ -521,14 +778,17 @@ the shared `bib/` and `csl/` directories.
 
 ## R infrastructure
 
-The `R/` directory contains the configuration, maintenance
-and rendering scripts.
+The `R/` directory contains the configuration, maintenance,
+asset-generation and rendering scripts.
 
 | Script | Purpose |
 |---|---|
 | `configure_languages.R` | Create the language configuration |
 | `create_languages.R` | Create or migrate language directories |
 | `update_language_paths.R` | Adjust paths to shared assets |
+| `update_brand.R` | Generate branding CSS |
+| `update_icons.R` | Generate branded SVG icons |
+| `update_page_icons.R` | Generate page-specific illustrations |
 | `update_quarto.R` | Generate language-specific Quarto profiles |
 | `write_quarto_yaml.R` | Write Quarto-compatible YAML |
 | `render_site.R` | Render and assemble the multilingual website |
@@ -545,6 +805,47 @@ of an existing, complete repository.
 
 The original bootstrap and validation scripts require
 further synchronisation with the multilingual architecture.
+
+### Build workflow
+
+The website build script coordinates:
+
+1. Initial language configuration, if required.
+2. Creation or migration of language directories.
+3. Updating paths to shared assets.
+4. Generation of branding CSS.
+5. Generation of branded SVG icons.
+6. Generation of page-specific illustrations.
+7. Generation of language-specific Quarto profiles.
+8. Rendering and assembly of the multilingual website.
+
+For routine website builds, run:
+
+```r
+source(here::here("R", "build_website.R"))
+```
+
+### Rebranding an existing website
+
+After changing `_brand.yml`, regenerate the branding
+assets and render the website:
+
+```r
+source(here::here("R", "update_brand.R"))
+source(here::here("R", "update_icons.R"))
+source(here::here("R", "update_page_icons.R"))
+source(here::here("R", "render_site.R"))
+
+update_brand()
+update_icons()
+update_page_icons()
+render_site()
+```
+
+The shared layout stylesheets do not need to be changed.
+
+Replace independent illustrations, logos, favicons
+and banners separately where required.
 
 ## Rendering and publication
 
@@ -594,8 +895,8 @@ static website hosting service.
 
 Intermediate builds are stored in `_build/`.
 
-Neither `_site/`, `_build/` nor Quarto cache files
-should be committed to the repository.
+Neither `_site/`, `_build/`, `tmpicons/` nor Quarto cache
+files should be committed to the repository.
 
 ## Making an independent website
 
@@ -605,14 +906,17 @@ Create an independent repository from this starter, then:
 2. Change the project name, description and site URL.
 3. Replace GitHub links and footer information.
 4. Configure the navigation destinations.
-5. Customise the branding colours and visual assets.
-6. Replace the panoramic banner.
-7. Replace and translate the example section pages.
-8. Add verified partner profiles and funding acknowledgements.
-9. Customise or remove the example presentations.
-10. Prepare project-specific legal notices.
-11. Regenerate the Quarto profiles.
-12. Render and review the complete multilingual website.
+5. Customise the institutional branding in `_brand.yml`.
+6. Replace the institutional logo and favicon.
+7. Replace the panoramic banner.
+8. Replace and translate the example section pages.
+9. Assign reusable icons or provide custom illustrations.
+10. Customise the language-specific homepage cards.
+11. Add verified partner profiles and funding acknowledgements.
+12. Customise or remove the example presentations.
+13. Prepare project-specific legal notices.
+14. Run the website build script.
+15. Review the complete multilingual website.
 
 The underlying website infrastructure and shared
 layout rules need not change for ordinary customisation.
@@ -627,6 +931,8 @@ Before publishing an independent website, review:
 - Default language redirection.
 - Desktop and mobile layouts.
 - Keyboard accessibility and colour contrast.
+- Branding colours and generated illustrations.
+- Institutional logos and favicons.
 - Image cropping and alternative text.
 - Website search functionality.
 - Sitemap and website metadata.
@@ -645,7 +951,11 @@ verified legal documents.
 - This is a reusable Quarto website starter, not a
   Quarto extension, CMS, catalogue application or R package.
 - Content translation is not automated.
-- Homepage navigation card generation is not yet automated.
+- Homepage navigation card generation is not automated.
+- Automatic branding is limited to supported CSS variables
+  and compatible SVG source icons.
+- Logos, favicons and panoramic banners are maintained
+  independently.
 - The alternative layouts retained from the original
   starter are not the active multilingual homepages.
 - No additional JavaScript framework is required.
@@ -664,6 +974,14 @@ development work.
 
 The original Quarto 2×2 Website Starter remains a separate,
 lightweight monolingual website starter.
+
+## Citation
+
+Software citation metadata is provided in
+[CITATION.cff](CITATION.cff).
+
+Machine-readable software metadata is provided in
+[codemeta.json](codemeta.json).
 
 ## Copyright and development status
 
@@ -687,16 +1005,19 @@ their respective licences.
 
 ## Development roadmap
 
-- Generate homepage navigation cards from `navigation.yml`.
+- Validate branding against existing institutional
+  visual identities.
+- Improve institutional logo and favicon generation.
+- Synchronise brand metadata and website metadata.
 - Improve language configuration and validation.
 - Simplify adding and removing language versions.
-- Improve language-specific branding options.
+- Evaluate optional homepage navigation card generation.
 - Synchronise the bootstrap script with the multilingual
   repository structure.
 - Extend website validation.
 - Improve accessibility and cross-browser compatibility.
+- Validate mobile and embedded application layouts.
 - Document static website deployment workflows.
 - Validate a clean installation from the repository template.
-- Prepare the initial v0.1.0 release.
 
 See [CHANGELOG.md](CHANGELOG.md) for the development history.
