@@ -28,7 +28,7 @@ format:
 :::
 
 ::: {.panoramic-card}
-[![](sections/data-hu.svg){fig-alt=""}](sections/data.qmd)
+[![](sections/data.svg){fig-alt=""}](sections/data.qmd)
 
 [Adatok](sections/data.qmd)
 :::
