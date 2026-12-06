@@ -18,6 +18,9 @@ unlink(
   recursive = TRUE
 )
 
+source(here::here("R", "update_brand.R"))
+update_brand()
+
 source(here::here("R", "update_quarto.R"))
 update_quarto()
 

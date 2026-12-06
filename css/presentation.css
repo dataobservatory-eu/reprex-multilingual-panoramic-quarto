@@ -6,9 +6,9 @@
 /* Institutional branding */
 
 :root {
-  --r-heading-color: var(--brand-primary);
+  --r-heading-color: var(--brand-primary-on-background);
   --r-link-color: var(--brand-link);
-  --r-link-color-hover: var(--brand-primary);
+  --r-link-color-hover: var(--brand-primary-on-background);
 }
 
 /* Resource index layout */
@@ -28,7 +28,7 @@
 /* Resource index typography */
 
 .reveal .resource-slide h3 {
-  color: var(--brand-primary);
+  color: var(--brand-primary-on-background);
   font-size: 20px;
   font-weight: 600;
   margin-top: 1rem;
@@ -64,12 +64,12 @@
 
 .reveal .resource-links a.primary {
   background: var(--brand-primary);
-  color: var(--brand-accent);
+  color: var(--brand-accent-on-primary);
 }
 
 .reveal .resource-links a:hover {
   background: var(--brand-accent);
-  color: var(--brand-primary);
+  color: var(--brand-on-accent);
 }
 
 /* Presentation images */

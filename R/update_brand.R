@@ -37,6 +37,41 @@ update_brand <- function() {
     value
   }
 
+  # Calculate relative luminance.
+  luminance <- function(colour) {
+    rgb <- grDevices::col2rgb(colour) / 255
+
+    rgb <- ifelse(
+      rgb <= 0.04045,
+      rgb / 12.92,
+      ((rgb + 0.055) / 1.055)^2.4
+    )
+
+    sum(rgb * c(0.2126, 0.7152, 0.0722))
+  }
+
+  # Calculate contrast ratio.
+  contrast_ratio <- function(a, b) {
+    values <- c(luminance(a), luminance(b))
+
+    (max(values) + 0.05) / (min(values) + 0.05)
+  }
+
+  # Select a readable foreground colour.
+  contrast_colour <- function(background, preferred = NULL) {
+    if (!is.null(preferred) &&
+        contrast_ratio(background, preferred) >= 4.5) {
+      return(preferred)
+    }
+
+    if (contrast_ratio(background, "#FFFFFF") >=
+        contrast_ratio(background, "#000000")) {
+      return("#FFFFFF")
+    }
+
+    "#000000"
+  }
+
   # Resolve institutional colours.
   primary <- resolve_colour(colours$primary)
   accent <- resolve_colour(colours$secondary)
@@ -44,6 +79,12 @@ update_brand <- function() {
   foreground <- resolve_colour(colours$foreground)
   link <- resolve_colour(brand$typography$link$color)
   border <- resolve_colour("border")
+
+  # Derive contrasting foreground colours.
+  on_primary <- contrast_colour(primary)
+  on_accent <- contrast_colour(accent, primary)
+  accent_on_primary <- contrast_colour(primary, accent)
+  primary_on_background <- contrast_colour(background, primary)
 
   # Derive shadow colour from the primary colour.
   rgb <- grDevices::col2rgb(primary)
@@ -60,7 +101,11 @@ update_brand <- function() {
     foreground = foreground,
     link = link,
     border = border,
-    shadow = shadow
+    shadow = shadow,
+    "on-primary" = on_primary,
+    "on-accent" = on_accent,
+    "accent-on-primary" = accent_on_primary,
+    "primary-on-background" = primary_on_background
   )
 
   css <- c(

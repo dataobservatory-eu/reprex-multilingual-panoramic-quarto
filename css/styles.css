@@ -5,12 +5,31 @@
 /* Branding variables are defined separately in css/brand.css. */
 
 /* Navigation */
-.navbar { min-height: 72px; background: var(--brand-primary) !important; }
-.navbar-brand { font-weight: 800; }
-.navbar .navbar-brand, .navbar .nav-link { color: #fff !important; }
-.navbar-nav { gap: 1.4rem; }
-.navbar .nav-link.active, .navbar .nav-link:hover,
-.navbar .navbar-brand:hover { color: var(--brand-accent) !important; }
+/* Navigation */
+
+.navbar {
+  min-height: 72px;
+  background: var(--brand-primary) !important;
+}
+
+.navbar-brand {
+  font-weight: 800;
+}
+
+.navbar .navbar-brand,
+.navbar .nav-link {
+  color: var(--brand-on-primary) !important;
+}
+
+.navbar-nav {
+  gap: 1.4rem;
+}
+
+.navbar .nav-link.active,
+.navbar .nav-link:hover,
+.navbar .navbar-brand:hover {
+  color: var(--brand-accent-on-primary) !important;
+}
 
 /* Content */
 a:not(.nav-link):not(.navbar-brand):not(.btn) { color: var(--brand-link); }
@@ -19,7 +38,7 @@ a:focus-visible, .quarto-grid-item a:focus-visible {
   outline-offset: 3px;
 }
 :not(pre) > code {
-  color: var(--brand-accent);
+  color: var(--brand-accent-on-primary);
   background: var(--brand-primary);
   padding: 2px 5px;
   border-radius: 3px;
