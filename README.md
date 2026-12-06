@@ -3,6 +3,7 @@
 
 [![REPREX](https://img.shields.io/badge/technology-reprex-4EC0E4.svg)](https://reprex.nl/)
 [![dataobservatory](https://img.shields.io/badge/ecosystem-dataobservatory.eu-3EA135.svg)](https://github.com/dataobservatory-eu/)
+[![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-DB001C.svg)](https://polyformproject.org/licenses/noncommercial/1.0.0/)
 
 A reusable multilingual Quarto website starter for research
 initiatives, cultural institutions, observatories, partnerships
