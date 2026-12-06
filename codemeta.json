@@ -3,7 +3,7 @@
   "@type": "SoftwareSourceCode",
   "name": "Reprex Multilingual Panoramic Quarto",
   "description": "A reusable multilingual Quarto website starter with responsive panoramic landing pages, configurable navigation, native Quarto branding, automatically branded SVG illustrations, integrated Reveal.js presentations and a unified publication workflow.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "datePublished": "2026-12-05",
   "dateModified": "2026-12-06",
   "codeRepository": "https://github.com/dataobservatory-eu/reprex-multilingual-panoramic-quarto",
