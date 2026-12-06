@@ -94,6 +94,22 @@ update_brand <- function() {
     rgb[1], rgb[2], rgb[3]
   )
 
+  # Resolve panoramic banner proportions.
+  banner_ratio <- brand$defaults$bootstrap$defaults[[
+    "banner-aspect-ratio"
+  ]]
+
+  if (is.null(banner_ratio)) {
+    banner_ratio <- "3 / 1"
+  }
+
+  if (!is.character(banner_ratio) ||
+      length(banner_ratio) != 1L ||
+      is.na(banner_ratio) ||
+      !grepl("^[1-9][0-9]*\\s*/\\s*[1-9][0-9]*$", banner_ratio)) {
+    stop("Invalid banner aspect ratio.")
+  }
+
   variables <- c(
     primary = primary,
     accent = accent,
@@ -102,6 +118,7 @@ update_brand <- function() {
     link = link,
     border = border,
     shadow = shadow,
+    "banner-aspect-ratio" = banner_ratio,
     "on-primary" = on_primary,
     "on-accent" = on_accent,
     "accent-on-primary" = accent_on_primary,
