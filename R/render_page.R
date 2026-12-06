@@ -6,7 +6,6 @@
 # render_page("en/sections/about.qmd")
 
 render_page <- function(page, browse = TRUE) {
-
   here::i_am("R/render_page.R")
 
   root <- here::here()
@@ -14,14 +13,14 @@ render_page <- function(page, browse = TRUE) {
 
   # Validate the source document.
   if (!is.character(page) || length(page) != 1L ||
-      is.na(page) || !grepl("\\.qmd$", page)) {
+    is.na(page) || !grepl("\\.qmd$", page)) {
     stop("Provide a project-relative .qmd file path.")
   }
 
   page <- gsub("\\\\", "/", page)
 
   if (!grepl("^[a-z]{2}/", page) ||
-      grepl("(^|/)\\.\\.(/|$)", page)) {
+    grepl("(^|/)\\.\\.(/|$)", page)) {
     stop("Provide a language-specific document path.")
   }
 
@@ -52,9 +51,9 @@ render_page <- function(page, browse = TRUE) {
 
   # Require an existing complete website.
   if (!file.exists(file.path(site_dir, "index.html")) ||
-      !all(file.exists(file.path(
-        site_dir, unlist(config$active), "index.html"
-      )))) {
+    !all(file.exists(file.path(
+      site_dir, unlist(config$active), "index.html"
+    )))) {
     stop("Run render_site() before incremental rendering.")
   }
 
@@ -118,12 +117,10 @@ render_page <- function(page, browse = TRUE) {
   unchanged <- 0L
 
   for (file in files) {
-
     from <- file.path(build_dir, file)
     to <- file.path(site_dir, file)
 
     if (file.exists(to)) {
-
       if (identical(
         unname(tools::md5sum(from)),
         unname(tools::md5sum(to))

@@ -41,24 +41,24 @@ assets <- list(
 
 for (path in names(assets)) {
   target <- here::here(path)
-  
+
   dir.create(
     dirname(target),
     recursive = TRUE,
     showWarnings = FALSE
   )
-  
+
   if (file.exists(target)) {
     message("Skipping existing: ", path)
     next
   }
-  
+
   writeLines(
     enc2utf8(assets[[path]]),
     target,
     useBytes = TRUE
   )
-  
+
   message("Created: ", path)
 }
 
@@ -74,7 +74,7 @@ if (!file.exists(icon)) {
     height = 128,
     bg = "#243746"
   )
-  
+
   graphics::par(mar = c(0, 0, 0, 0))
   graphics::plot.new()
   graphics::text(
@@ -84,7 +84,7 @@ if (!file.exists(icon)) {
     font = 2
   )
   grDevices::dev.off()
-  
+
   message("Created: ", icon)
 }
 
@@ -107,12 +107,12 @@ new <- setdiff(patterns, old)
 
 if (length(new)) {
   con <- file(ignore, open = "a", encoding = "UTF-8")
-  
+
   writeLines(
     c("", "# Quarto generated files", new),
     con
   )
-  
+
   close(con)
   message("Updated: ", ignore)
 }

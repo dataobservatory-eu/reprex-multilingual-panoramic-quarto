@@ -1,6 +1,5 @@
 # Write Quarto-compatible YAML 1.2 boolean values.
 write_quarto_yaml <- function(x, path) {
-
   content <- yaml::as.yaml(x)
 
   content <- gsub(

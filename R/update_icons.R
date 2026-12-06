@@ -5,10 +5,10 @@
 # update_icons()
 
 update_icons <- function(
-    output_dir = here::here("images", "icons", "branded"),
-    size = 160,
-    padding = 4,
-    radius = 3
+  output_dir = here::here("images", "icons", "branded"),
+  size = 160,
+  padding = 4,
+  radius = 3
 ) {
   here::i_am("R/update_icons.R")
 
@@ -30,8 +30,8 @@ update_icons <- function(
   # Resolve palette references.
   resolve_colour <- function(value) {
     if (!is.character(value) ||
-        length(value) != 1L ||
-        is.na(value)) {
+      length(value) != 1L ||
+      is.na(value)) {
       stop("Missing or invalid brand colour.")
     }
 
@@ -91,8 +91,8 @@ update_icons <- function(
     )
 
     if (length(dimensions) != 4L ||
-        any(!is.finite(dimensions)) ||
-        any(dimensions[3:4] <= 0)) {
+      any(!is.finite(dimensions)) ||
+      any(dimensions[3:4] <= 0)) {
       stop("Invalid SVG viewBox: ", basename(path))
     }
 

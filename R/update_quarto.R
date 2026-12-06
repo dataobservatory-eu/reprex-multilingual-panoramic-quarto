@@ -111,7 +111,6 @@ update_quarto <- function() {
 
     # Main navigation
     navbar_left <- lapply(navbar_keys, function(key) {
-
       href <- navigation[[key]]$href
       label <- dictionary$navigation[[key]]
       target <- navigation[[key]]$target

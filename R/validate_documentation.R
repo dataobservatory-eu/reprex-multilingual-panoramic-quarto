@@ -5,7 +5,6 @@
 # validate_documentation()
 
 validate_documentation <- function() {
-
   message("Validate CITATION.cff and codemata.json\n")
   here::i_am("R/validate_documentation.R")
   cff_path <- here::here("CITATION.cff")

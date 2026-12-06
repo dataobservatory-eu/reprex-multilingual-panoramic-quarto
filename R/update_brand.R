@@ -21,8 +21,8 @@ update_brand <- function() {
   # Resolve palette references or hexadecimal colours.
   resolve_colour <- function(value) {
     if (!is.character(value) ||
-        length(value) != 1L ||
-        is.na(value)) {
+      length(value) != 1L ||
+      is.na(value)) {
       stop("Missing or invalid brand colour.")
     }
 
@@ -60,12 +60,12 @@ update_brand <- function() {
   # Select a readable foreground colour.
   contrast_colour <- function(background, preferred = NULL) {
     if (!is.null(preferred) &&
-        contrast_ratio(background, preferred) >= 4.5) {
+      contrast_ratio(background, preferred) >= 4.5) {
       return(preferred)
     }
 
     if (contrast_ratio(background, "#FFFFFF") >=
-        contrast_ratio(background, "#000000")) {
+      contrast_ratio(background, "#000000")) {
       return("#FFFFFF")
     }
 
@@ -104,9 +104,9 @@ update_brand <- function() {
   }
 
   if (!is.character(banner_ratio) ||
-      length(banner_ratio) != 1L ||
-      is.na(banner_ratio) ||
-      !grepl("^[1-9][0-9]*\\s*/\\s*[1-9][0-9]*$", banner_ratio)) {
+    length(banner_ratio) != 1L ||
+    is.na(banner_ratio) ||
+    !grepl("^[1-9][0-9]*\\s*/\\s*[1-9][0-9]*$", banner_ratio)) {
     stop("Invalid banner aspect ratio.")
   }
 

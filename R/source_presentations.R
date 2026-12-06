@@ -4,7 +4,7 @@
 here::i_am("R/source_presentations.R")
 
 assets <- list(
-  "presentations/_metadata.yml" = '
+  "presentations/_metadata.yml" = "
 format:
   revealjs:
     width: 1600
@@ -14,9 +14,8 @@ format:
     css:
       - ../css/brand.css
       - ../css/presentation.css
-',
-
-  "presentations/index.qmd" = '
+",
+  "presentations/index.qmd" = "
 ---
 pagetitle: Technology and resources
 format:
@@ -50,9 +49,8 @@ Introduce practical applications, case studies and exercises.
 ::: {.resource-links}
 [Presentation](applications.html){.primary}
 :::
-',
-
-  "presentations/concepts.qmd" = '
+",
+  "presentations/concepts.qmd" = "
 ---
 title: Concepts and ideas
 subtitle: PROJECT NAME
@@ -78,9 +76,8 @@ Replace this slide with a diagram or illustration.
 Add relevant publications and references.
 
 [Back to resources](index.html)
-',
-
-  "presentations/methods.qmd" = '
+",
+  "presentations/methods.qmd" = "
 ---
 title: Methods and tools
 subtitle: PROJECT NAME
@@ -106,9 +103,8 @@ Replace this slide with an architecture diagram.
 Add links to software and technical documentation.
 
 [Back to resources](index.html)
-',
-
-  "presentations/applications.qmd" = '
+",
+  "presentations/applications.qmd" = "
 ---
 title: Applications and examples
 subtitle: PROJECT NAME
@@ -136,9 +132,8 @@ Introduce an exercise or discussion question.
 Add relevant documentation and examples.
 
 [Back to resources](index.html)
-',
-
-  "css/presentation.css" = '
+",
+  "css/presentation.css" = "
 /* Shared Reveal.js presentation styling. */
 /* Branding variables are inherited from brand.css. */
 
@@ -198,7 +193,7 @@ Add relevant documentation and examples.
   object-fit: contain;
   max-height: 65vh;
 }
-'
+"
 )
 
 for (path in names(assets)) {

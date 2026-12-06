@@ -5,7 +5,6 @@
 # render_site()
 
 render_site <- function() {
-
   here::i_am("R/render_site.R")
 
   root <- here::here()
@@ -46,14 +45,14 @@ render_site <- function() {
   n_languages <- length(languages)
 
   if (!n_languages ||
-      anyNA(languages) ||
-      any(!grepl("^[a-z]{2}$", languages)) ||
-      anyDuplicated(languages)) {
+    anyNA(languages) ||
+    any(!grepl("^[a-z]{2}$", languages)) ||
+    anyDuplicated(languages)) {
     stop("Invalid active languages in languages.yml.")
   }
 
   if (length(default) != 1L ||
-      !default %in% languages) {
+    !default %in% languages) {
     stop("The default language must be active.")
   }
 
@@ -72,7 +71,8 @@ render_site <- function() {
     stop(
       "Missing Quarto profiles: ",
       paste(basename(profiles[!file.exists(profiles)]),
-            collapse = ", "),
+        collapse = ", "
+      ),
       ". Run update_quarto() first."
     )
   }
@@ -83,12 +83,15 @@ render_site <- function() {
     stop(
       "Missing source homepages: ",
       paste(homepages[!file.exists(homepages)],
-            collapse = ", ")
+        collapse = ", "
+      )
     )
   }
 
-  message("Active languages: ",
-          paste(languages, collapse = ", "))
+  message(
+    "Active languages: ",
+    paste(languages, collapse = ", ")
+  )
 
   message("Default language: ", default)
   message("Configuration validated.")
@@ -115,7 +118,6 @@ render_site <- function() {
   )
 
   for (i in seq_along(languages)) {
-
     language <- languages[i]
     dictionary <- config$languages[[language]]
 
@@ -139,7 +141,6 @@ render_site <- function() {
     message("Expected homepage: ", homepage)
 
     if (!file.exists(homepage)) {
-
       available_homepages <- list.files(
         build_dir,
         pattern = "^index\\.html$",
@@ -178,7 +179,6 @@ render_site <- function() {
   message("\nAssembling multilingual website.")
 
   for (i in seq_along(languages)) {
-
     language <- languages[i]
     dictionary <- config$languages[[language]]
 
@@ -213,7 +213,6 @@ render_site <- function() {
     shared <- 0L
 
     for (file in files) {
-
       from <- file.path(source_dir, file)
       to <- file.path(publication, file)
 
@@ -224,16 +223,13 @@ render_site <- function() {
       )
 
       if (file.exists(to)) {
-
         if (unname(tools::md5sum(from)) !=
-            unname(tools::md5sum(to))) {
+          unname(tools::md5sum(to))) {
           stop("Conflicting shared file: ", file)
         }
 
         shared <- shared + 1L
-
       } else {
-
         if (!file.copy(from, to)) {
           stop("Cannot copy: ", file)
         }
@@ -249,7 +245,6 @@ render_site <- function() {
     search_path <- file.path(source_dir, "search.json")
 
     if (file.exists(search_path)) {
-
       entries <- jsonlite::fromJSON(
         search_path,
         simplifyVector = FALSE
@@ -258,9 +253,7 @@ render_site <- function() {
       search_entries <- c(search_entries, entries)
 
       message("Search entries collected: ", length(entries))
-
     } else {
-
       message("No search index found for: ", language)
     }
 
@@ -268,7 +261,6 @@ render_site <- function() {
     sitemap_path <- file.path(source_dir, "sitemap.xml")
 
     if (file.exists(sitemap_path)) {
-
       sitemap <- xml2::read_xml(sitemap_path)
       xml2::xml_ns_strip(sitemap)
 
@@ -280,9 +272,7 @@ render_site <- function() {
       )
 
       message("Sitemap URLs collected: ", length(urls))
-
     } else {
-
       message("No sitemap found for: ", language)
     }
 
@@ -296,7 +286,6 @@ render_site <- function() {
   message("\nGenerating shared website metadata.")
 
   if (length(search_entries)) {
-
     jsonlite::write_json(
       search_entries,
       file.path(publication, "search.json"),
@@ -312,14 +301,12 @@ render_site <- function() {
 
   # Write combined sitemap.
   if (length(sitemap_entries)) {
-
     sitemap <- xml2::xml_new_root(
       "urlset",
       xmlns = "http://www.sitemaps.org/schemas/sitemap/0.9"
     )
 
     for (url in unique(sitemap_entries)) {
-
       node <- xml2::xml_add_child(sitemap, "url")
       xml2::xml_add_child(node, "loc", url)
     }
@@ -339,7 +326,6 @@ render_site <- function() {
   robots <- file.path(build_dir, default, "robots.txt")
 
   if (file.exists(robots)) {
-
     if (!file.copy(robots, publication)) {
       stop("Cannot copy robots.txt.")
     }
@@ -391,7 +377,6 @@ render_site <- function() {
   )
 
   for (file in required) {
-
     path <- file.path(publication, file)
 
     if (!file.exists(path)) {
@@ -410,7 +395,6 @@ render_site <- function() {
   previous_site <- dir.exists(site_dir)
 
   if (previous_site) {
-
     message("Preserving previous publication.")
 
     if (!file.rename(site_dir, backup)) {
@@ -419,9 +403,7 @@ render_site <- function() {
   }
 
   if (!file.rename(publication, site_dir)) {
-
     if (previous_site) {
-
       if (!file.rename(backup, site_dir)) {
         stop("Publication failed. Backup retained at: ", backup)
       }

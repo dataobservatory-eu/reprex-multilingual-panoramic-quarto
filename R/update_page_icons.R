@@ -5,8 +5,8 @@
 # update_page_icons()
 
 update_page_icons <- function(
-    icon_dir = here::here("images", "icons", "branded"),
-    output_dir = here::here()
+  icon_dir = here::here("images", "icons", "branded"),
+  output_dir = here::here()
 ) {
   here::i_am("R/update_page_icons.R")
 
@@ -83,13 +83,13 @@ update_page_icons <- function(
 
       # Validate the icon identifier.
       if (!valid_string(icon) ||
-          !grepl("^[a-zA-Z0-9_-]+$", icon)) {
+        !grepl("^[a-zA-Z0-9_-]+$", icon)) {
         stop("Invalid icon identifier: ", path)
       }
 
       # Only generate local SVG illustrations.
       if (!valid_string(image) ||
-          !grepl("^[a-zA-Z0-9_-]+\\.svg$", image)) {
+        !grepl("^[a-zA-Z0-9_-]+\\.svg$", image)) {
         stop("Invalid SVG destination: ", path)
       }
 

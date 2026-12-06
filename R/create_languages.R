@@ -5,7 +5,6 @@
 # create_languages()
 
 create_languages <- function() {
-
   here::i_am("R/create_languages.R")
 
   root <- here::here()
@@ -31,17 +30,17 @@ create_languages <- function() {
 
   # Validate language configuration
   if (!is.character(languages) ||
-      !length(languages) ||
-      anyNA(languages) ||
-      any(!grepl("^[a-z]{2}$", languages)) ||
-      anyDuplicated(languages)) {
+    !length(languages) ||
+    anyNA(languages) ||
+    any(!grepl("^[a-z]{2}$", languages)) ||
+    anyDuplicated(languages)) {
     stop("Invalid active languages in languages.yml.")
   }
 
   if (!is.character(default) ||
-      length(default) != 1L ||
-      is.na(default) ||
-      !default %in% languages) {
+    length(default) != 1L ||
+    is.na(default) ||
+    !default %in% languages) {
     stop("The default language must be an active language.")
   }
 
@@ -66,7 +65,7 @@ create_languages <- function() {
   initial_migration <- all(dir.exists(root_directories))
 
   if (!initial_migration &&
-      any(file.exists(root_directories))) {
+    any(file.exists(root_directories))) {
     stop("Incomplete migration: inspect root content directories.")
   }
 
@@ -134,7 +133,6 @@ create_languages <- function() {
 
   # Create missing language directories
   for (language in pending) {
-
     target_dir <- here::here(language)
 
     if (!dir.create(target_dir)) {
@@ -166,13 +164,11 @@ create_languages <- function() {
 
   # Remove redundant directories after initial migration
   if (initial_migration) {
-
     for (directory in directories) {
-
       path <- here::here(directory)
 
       if (unlink(path, recursive = TRUE) != 0L ||
-          file.exists(path)) {
+        file.exists(path)) {
         stop("Cannot remove original directory: ", path)
       }
 

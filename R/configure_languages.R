@@ -7,7 +7,6 @@
 
 configure_languages <- function(languages = "en",
                                 default = languages[1]) {
-
   here::i_am("R/configure_languages.R")
 
   config_path <- here::here("languages.yml")
@@ -29,7 +28,6 @@ configure_languages <- function(languages = "en",
     en = list(
       name = "English",
       locale = "en-GB",
-
       navigation = list(
         home = "Home",
         welcome = "Welcome",
@@ -40,24 +38,20 @@ configure_languages <- function(languages = "en",
         resources = "Resources",
         presentations = "Presentations"
       ),
-
       footer = list(
         impressum = "Impressum",
         privacy = "Privacy",
         licensing = "Licensing"
       ),
-
       interface = list(
         explore = "Explore our project",
         language = "Language",
         github = "GitHub"
       )
     ),
-
     hu = list(
       name = "Magyar",
       locale = "hu-HU",
-
       navigation = list(
         home = "Főoldal",
         welcome = "Üdvözöljük",
@@ -68,24 +62,20 @@ configure_languages <- function(languages = "en",
         resources = "Tudástár",
         presentations = "Prezentációk"
       ),
-
       footer = list(
         impressum = "Impresszum",
         privacy = "Adatvédelem",
         licensing = "Felhasználási feltételek"
       ),
-
       interface = list(
         explore = "Fedezze fel projektünket",
         language = "Nyelv",
         github = "GitHub"
       )
     ),
-
     nl = list(
       name = "Nederlands",
       locale = "nl-NL",
-
       navigation = list(
         home = "Home",
         welcome = "Welkom",
@@ -96,13 +86,11 @@ configure_languages <- function(languages = "en",
         resources = "Bronnen",
         presentations = "Presentaties"
       ),
-
       footer = list(
         impressum = "Colofon",
         privacy = "Privacy",
         licensing = "Licenties"
       ),
-
       interface = list(
         explore = "Ontdek ons project",
         language = "Taal",
@@ -113,9 +101,9 @@ configure_languages <- function(languages = "en",
 
   # Validate requested languages
   if (!is.character(languages) ||
-      !length(languages) ||
-      anyNA(languages) ||
-      anyDuplicated(languages)) {
+    !length(languages) ||
+    anyNA(languages) ||
+    anyDuplicated(languages)) {
     stop("Provide unique language codes.")
   }
 
@@ -129,9 +117,9 @@ configure_languages <- function(languages = "en",
   }
 
   if (!is.character(default) ||
-      length(default) != 1L ||
-      is.na(default) ||
-      !default %in% languages) {
+    length(default) != 1L ||
+    is.na(default) ||
+    !default %in% languages) {
     stop("The default language must be an active language.")
   }
 
