@@ -11,7 +11,7 @@ format:
 
 ::: {.panoramic-content}
 
-## Projektünről {.explore-heading}
+## Projektünkről {.explore-heading}
 
 :::: {.panoramic-navigation}
 
