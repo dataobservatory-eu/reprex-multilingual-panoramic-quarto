@@ -17,4 +17,6 @@ format:
   allowfullscreen>
 </iframe>
 
+::: {.embedded-link}
 [Open presentations independently](../presentations/index.html)
+:::

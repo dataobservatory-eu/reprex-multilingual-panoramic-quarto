@@ -1,4 +1,21 @@
+## 0.1.2 — 2026-12-06
 
+### Added
+
+- Introduced `render_page()` for incremental rendering of
+  individual language-specific documents.
+- Added automatic language profile selection and incremental
+  copying of changed rendered files and supporting assets.
+- Preserved combined multilingual publication metadata
+  during individual page rendering.
+- _Open presentations independently_ middle aligned via 
+  .embedded-link in `embedded.css`
+
+### Fixed
+
+- Corrected the obsolete Hungarian Data homepage
+  illustration reference [1](https://github.com/dataobservatory-eu/reprex-multilingual-panoramic-quarto/issues/1).
+  
 ## 0.1.1 — 2026-12-06
 
 Configuration-driven institutional branding and reusable

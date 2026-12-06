@@ -16,3 +16,10 @@
   border: 0;
   margin: 0 auto;
 }
+
+/* Independent access to embedded content */
+
+.embedded-link {
+  text-align: center;
+  margin: 1rem auto;
+}
