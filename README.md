@@ -479,35 +479,36 @@ not yet implemented.
 
 ### Panoramic banner
 
-The panoramic layout uses:
+The panoramic banner is automatically generated using the
+institutional colour palette.
 
-- `images/hero/banner.svg` — editable vector placeholder.
-- `images/hero/banner.png` — active banner image.
-- `css/panoramic.css` — banner dimensions and layout rules.
+The banner proportions can be configured in `_brand.yml`:
 
-The recommended banner aspect ratio is 3:1, for example
-2400 × 800 pixels.
-
-Replace `banner.png` with a project-specific illustration
-or photograph.
-
-To regenerate the PNG from the SVG source, use:
-
-```r
-rsvg::rsvg_png(
-  svg = here::here("images", "hero", "banner.svg"),
-  file = here::here("images", "hero", "banner.png"),
-  width = 2400,
-  height = 800
-)
+```yaml
+defaults:
+  bootstrap:
+    defaults:
+      banner-aspect-ratio: "3 / 1"
 ```
 
-The banner is cropped responsively using CSS.
+Custom banner assets can be placed in:
 
-Keep important visual elements away from the image edges.
+- `images/hero/banner.png`
+- `images/hero/banner.svg`
 
-Banner generation is independent of the automatic
-branding and icon-generation workflow.
+Custom assets take precedence over the automatically
+generated `images/hero/placeholder.svg`.
+
+Images retain their original proportions and are cropped
+to fill the configured banner area. For best results,
+match the image aspect ratio to the configured ratio.
+
+The banner, introductory content and navigation grids
+share Quarto's page margins.
+
+After replacing, renaming or deleting banner assets,
+perform a complete website render. Incremental page
+rendering does not remove obsolete published assets.
 
 ### Reusable SVG icon library
 
