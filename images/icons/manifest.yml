@@ -1,0 +1,166 @@
+icons:
+  house:
+    label: "Home"
+    source: source/house.svg
+    branded: branded/house.svg
+    origin: https://github.com/lucide-icons/lucide/blob/main/icons/house.svg
+  handshake:
+    label: "Partners"
+    source: source/handshake.svg
+    branded: branded/handshake.svg
+    origin: https://github.com/lucide-icons/lucide/blob/main/icons/handshake.svg
+  info:
+    label: "About"
+    source: source/info.svg
+    branded: branded/info.svg
+    origin: https://github.com/lucide-icons/lucide/blob/main/icons/info.svg
+  building:
+    label: "Office"
+    source: source/building.svg
+    branded: branded/building.svg
+    origin: https://github.com/lucide-icons/lucide/blob/main/icons/building.svg
+  library:
+    label: "Library"
+    source: source/library.svg
+    branded: branded/library.svg
+    origin: https://github.com/lucide-icons/lucide/blob/main/icons/library.svg
+  users:
+    label: "Community"
+    source: source/users.svg
+    branded: branded/users.svg
+    origin: https://github.com/lucide-icons/lucide/blob/main/icons/users.svg
+  database:
+    label: "Database"
+    source: source/database.svg
+    branded: branded/database.svg
+    origin: https://github.com/lucide-icons/lucide/blob/main/icons/database.svg
+  chart-no-axes-combined:
+    label: "Data"
+    source: source/chart-no-axes-combined.svg
+    branded: branded/chart-no-axes-combined.svg
+    origin: https://github.com/lucide-icons/lucide/blob/main/icons/chart-no-axes-combined.svg
+  network:
+    label: "RDF / network"
+    source: source/network.svg
+    branded: branded/network.svg
+    origin: https://github.com/lucide-icons/lucide/blob/main/icons/network.svg
+  cpu:
+    label: "Technology"
+    source: source/cpu.svg
+    branded: branded/cpu.svg
+    origin: https://github.com/lucide-icons/lucide/blob/main/icons/cpu.svg
+  search:
+    label: "Discovery"
+    source: source/search.svg
+    branded: branded/search.svg
+    origin: https://github.com/lucide-icons/lucide/blob/main/icons/search.svg
+  terminal:
+    label: "Query"
+    source: source/terminal.svg
+    branded: branded/terminal.svg
+    origin: https://github.com/lucide-icons/lucide/blob/main/icons/terminal.svg
+  code:
+    label: "Software"
+    source: source/code.svg
+    branded: branded/code.svg
+    origin: https://github.com/lucide-icons/lucide/blob/main/icons/code.svg
+  workflow:
+    label: "Workflow"
+    source: source/workflow.svg
+    branded: branded/workflow.svg
+    origin: https://github.com/lucide-icons/lucide/blob/main/icons/workflow.svg
+  brain-circuit:
+    label: "AI"
+    source: source/brain-circuit.svg
+    branded: branded/brain-circuit.svg
+    origin: https://github.com/lucide-icons/lucide/blob/main/icons/brain-circuit.svg
+  audio-lines:
+    label: "Audio"
+    source: source/audio-lines.svg
+    branded: branded/audio-lines.svg
+    origin: https://github.com/lucide-icons/lucide/blob/main/icons/audio-lines.svg
+  film:
+    label: "Film"
+    source: source/film.svg
+    branded: branded/film.svg
+    origin: https://github.com/lucide-icons/lucide/blob/main/icons/film.svg
+  file-music:
+    label: "Sheet music"
+    source: source/file-music.svg
+    branded: branded/file-music.svg
+    origin: https://github.com/lucide-icons/lucide/blob/main/icons/file-music.svg
+  book-open:
+    label: "Book"
+    source: source/book-open.svg
+    branded: branded/book-open.svg
+    origin: https://github.com/lucide-icons/lucide/blob/main/icons/book-open.svg
+  newspaper:
+    label: "Journal"
+    source: source/newspaper.svg
+    branded: branded/newspaper.svg
+    origin: https://github.com/lucide-icons/lucide/blob/main/icons/newspaper.svg
+  camera:
+    label: "Photography"
+    source: source/camera.svg
+    branded: branded/camera.svg
+    origin: https://github.com/lucide-icons/lucide/blob/main/icons/camera.svg
+  image:
+    label: "Visual art"
+    source: source/image.svg
+    branded: branded/image.svg
+    origin: https://github.com/lucide-icons/lucide/blob/main/icons/image.svg
+  mic:
+    label: "Live music"
+    source: source/mic.svg
+    branded: branded/mic.svg
+    origin: https://github.com/lucide-icons/lucide/blob/main/icons/mic.svg
+  microscope:
+    label: "Science"
+    source: source/microscope.svg
+    branded: branded/microscope.svg
+    origin: https://github.com/lucide-icons/lucide/blob/main/icons/microscope.svg
+  file-text:
+    label: "Article"
+    source: source/file-text.svg
+    branded: branded/file-text.svg
+    origin: https://github.com/lucide-icons/lucide/blob/main/icons/file-text.svg
+  graduation-cap:
+    label: "Education"
+    source: source/graduation-cap.svg
+    branded: branded/graduation-cap.svg
+    origin: https://github.com/lucide-icons/lucide/blob/main/icons/graduation-cap.svg
+  presentation:
+    label: "Presentation"
+    source: source/presentation.svg
+    branded: branded/presentation.svg
+    origin: https://github.com/lucide-icons/lucide/blob/main/icons/presentation.svg
+  scale:
+    label: "Rights"
+    source: source/scale.svg
+    branded: branded/scale.svg
+    origin: https://github.com/lucide-icons/lucide/blob/main/icons/scale.svg
+  map-pin:
+    label: "Listen Local"
+    source: source/map-pin.svg
+    branded: branded/map-pin.svg
+    origin: https://github.com/lucide-icons/lucide/blob/main/icons/map-pin.svg
+  users-round:
+    label: "Audiences"
+    source: source/users-round.svg
+    branded: branded/users-round.svg
+    origin: https://github.com/lucide-icons/lucide/blob/main/icons/users-round.svg
+  archive:
+    label: "Archive"
+    source: source/archive.svg
+    branded: branded/archive.svg
+    origin: https://github.com/lucide-icons/lucide/blob/main/icons/archive.svg
+  download:
+    label: "Download"
+    source: source/download.svg
+    branded: branded/download.svg
+    origin: https://github.com/lucide-icons/lucide/blob/main/icons/download.svg
+  music-note:
+    label: "Music"
+    source: source/music-note.svg
+    branded: branded/music-note.svg
+    origin: original-CC0
