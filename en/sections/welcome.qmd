@@ -2,6 +2,7 @@
 title: Welcome
 title-block: false
 description: An introduction to the project
+icon: house
 image: welcome.svg
 page-layout: full
 ---

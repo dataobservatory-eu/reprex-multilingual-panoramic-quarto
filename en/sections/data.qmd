@@ -1,6 +1,7 @@
 ---
 title: Data
 description: Project data and datasets
+icon: database
 image: data.svg
 ---
 

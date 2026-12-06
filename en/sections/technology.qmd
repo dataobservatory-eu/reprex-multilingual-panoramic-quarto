@@ -1,5 +1,6 @@
 ---
 title: Technology
+icon: cpu
 image: technology.svg
 description: Methods, tools, documentation, and resources
 page-layout: custom

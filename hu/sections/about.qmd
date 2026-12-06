@@ -2,6 +2,7 @@
 title: About
 title-block: false
 description: Purpose, team, and governance
+icon: info
 image: about.svg
 page-layout: full
 ---

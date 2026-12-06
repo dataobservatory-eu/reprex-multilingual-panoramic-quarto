@@ -1,5 +1,6 @@
 ---
 title: Partners
+icon: handshake
 image: partners.svg
 description: Organisations and collaboration
 page-layout: full

@@ -5,7 +5,7 @@
 # update_icons()
 
 update_icons <- function(
-    output_dir = here::here("tmpicons"),
+    output_dir = here::here("images", "icons", "branded"),
     size = 160,
     padding = 4,
     radius = 3
